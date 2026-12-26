@@ -1,0 +1,166 @@
+/* ========================================
+   MARKETHUB GLOBAL SCROLLBAR
+======================================== */
+
+:root {
+    --scrollbar-size: 6px;
+    --scrollbar-track: transparent;
+
+    --scrollbar-thumb: rgba(227, 75, 34, .25);
+    --scrollbar-hover: rgba(227, 75, 34, .65);
+    --scrollbar-active: #bd3614;
+}
+
+
+/* ========================================
+   CHROME, EDGE AND SAFARI
+======================================== */
+
+@supports selector(::-webkit-scrollbar) {
+
+    * {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    *::-webkit-scrollbar {
+        width: var(--scrollbar-size);
+        height: var(--scrollbar-size);
+    }
+
+    *::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-hover);
+    }
+
+    *::-webkit-scrollbar-thumb:active {
+        background: var(--scrollbar-active);
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+}
+
+
+/* ========================================
+   FIREFOX
+======================================== */
+
+@supports not selector(::-webkit-scrollbar) {
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color:
+            var(--scrollbar-thumb)
+            transparent;
+    }
+
+}
+
+
+/* ========================================
+   SMOOTH PAGE SCROLLING
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   ADMIN SIDEBAR SCROLLBAR
+======================================== */
+
+.admin-sidebar,
+.admin-links {
+    --scrollbar-size: 4px;
+    --scrollbar-thumb: rgba(227, 75, 34, .18);
+}
+
+
+/* ========================================
+   MESSENGER SCROLLBAR
+======================================== */
+
+.mh-scroll,
+.mh-contacts {
+    --scrollbar-size: 4px;
+    --scrollbar-thumb: rgba(101, 112, 131, .25);
+    --scrollbar-hover: rgba(227, 75, 34, .60);
+}
+
+
+/* ========================================
+   NOTIFICATION SCROLLBAR
+======================================== */
+
+.notice-compact,
+.notice-view {
+    --scrollbar-size: 4px;
+}
+
+
+/* ========================================
+   HORIZONTAL SCROLL WITHOUT VISIBLE BAR
+======================================== */
+
+.notice-filters,
+.rider-filters,
+.rider-progress,
+.chips {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none;
+}
+
+.notice-filters::-webkit-scrollbar,
+.rider-filters::-webkit-scrollbar,
+.rider-progress::-webkit-scrollbar,
+.chips::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ========================================
+   MOBILE SCROLLBAR
+======================================== */
+
+@media (max-width: 760px) {
+
+    :root {
+        --scrollbar-size: 3px;
+        --scrollbar-thumb: rgba(227, 75, 34, .18);
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}

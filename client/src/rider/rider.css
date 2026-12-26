@@ -1,0 +1,932 @@
+/* ========================================
+   1. RIDER DESIGN VARIABLES
+======================================== */
+
+.rider-center {
+    --rider-primary: #e34b22;
+    --rider-primary-dark: #bd3614;
+    --rider-primary-light: #fff1eb;
+
+    --rider-background: #f5f7fa;
+    --rider-surface: #ffffff;
+    --rider-text: #202735;
+    --rider-muted: #667085;
+    --rider-border: #e9e9ed;
+
+    --rider-radius: 16px;
+    --rider-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+
+    min-height: 100dvh;
+
+    background: var(--rider-background);
+    color: var(--rider-text);
+
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.rider-center *,
+.rider-center *::before,
+.rider-center *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   2. TOP NAVIGATION
+======================================== */
+
+.rider-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px max(16px, calc((100% - 1050px) / 2));
+
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--rider-border);
+}
+
+.rider-top strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--rider-primary);
+    white-space: nowrap;
+}
+
+.rider-top span {
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.rider-top button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   3. MAIN CONTENT
+======================================== */
+
+.rider-body {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: auto;
+    padding: 22px 16px;
+
+    display: grid;
+    gap: 16px;
+}
+
+.rider-body h1,
+.rider-body h2,
+.rider-body h3,
+.rider-body p {
+    margin: 0;
+}
+
+
+/* ========================================
+   4. WELCOME BANNER
+======================================== */
+
+.rider-hero {
+    display: grid;
+    gap: 8px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        120deg,
+        #e34b22,
+        #ff824a
+    );
+
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow: 0 6px 18px rgba(227, 75, 34, .15);
+}
+
+.rider-hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.rider-hero p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+
+/* ========================================
+   5. DASHBOARD STATISTICS
+======================================== */
+
+.rider-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.rider-stats strong {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* ========================================
+   6. RIDER CARDS
+======================================== */
+
+.rider-card {
+    display: grid;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 18px;
+
+    background: var(--rider-surface);
+
+    border: 1px solid var(--rider-border);
+    border-radius: var(--rider-radius);
+
+    box-shadow: var(--rider-shadow);
+}
+
+.rider-card > svg {
+    color: var(--rider-primary);
+}
+
+.rider-card small {
+    color: var(--rider-muted);
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   7. ORDER HEADER AND ACTIONS
+======================================== */
+
+.rider-line,
+.rider-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rider-line > :last-child {
+    margin-left: auto;
+}
+
+.rider-actions button,
+.rider-actions a {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+    min-width: 90px;
+    min-height: 42px;
+
+    border-radius: 10px;
+}
+
+.rider-actions a,
+.rider-details a {
+    color: var(--rider-primary-dark);
+    text-decoration: none;
+}
+
+.rider-actions a {
+    padding: 10px;
+    background: var(--rider-primary-light);
+}
+
+.rider-actions a:hover {
+    background: #ffe3d7;
+}
+
+
+/* ========================================
+   8. ORDER STATUS BADGE
+======================================== */
+
+.rider-pill {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    background: var(--rider-primary-light);
+    color: var(--rider-primary-dark);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   9. DELIVERY FILTERS
+======================================== */
+
+.rider-filters {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    padding-bottom: 4px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.rider-filters button {
+    flex-shrink: 0;
+
+    padding: 10px 16px;
+
+    background: #ffffff;
+    color: var(--rider-muted);
+
+    border: 1px solid var(--rider-border);
+    border-radius: 24px;
+
+    white-space: nowrap;
+}
+
+.rider-filters .selected {
+    background: var(--rider-primary);
+    color: #ffffff;
+    border-color: var(--rider-primary);
+}
+
+
+/* ========================================
+   10. HORIZONTAL ORDER PROGRESS
+======================================== */
+
+.rider-progress {
+    display: flex;
+    align-items: flex-start;
+
+    overflow-x: auto;
+
+    padding: 12px 0;
+
+    scrollbar-width: thin;
+}
+
+.rider-progress > div {
+    position: relative;
+
+    flex: 1;
+    min-width: 75px;
+
+    display: grid;
+    justify-items: center;
+
+    gap: 7px;
+    text-align: center;
+}
+
+.rider-progress > div:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+    top: 13px;
+    left: 50%;
+
+    width: 100%;
+    height: 2px;
+
+    background: #e5e7eb;
+}
+
+.rider-progress b {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    background: #e5e7eb;
+    color: var(--rider-muted);
+
+    border-radius: 50%;
+
+    font-size: 12px;
+}
+
+.rider-progress .done b {
+    background: var(--rider-primary);
+    color: #ffffff;
+}
+
+.rider-progress .done:not(:last-child)::after {
+    background: var(--rider-primary);
+}
+
+.rider-progress small {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   11. DELIVERY DETAILS
+======================================== */
+
+.rider-details {
+    display: grid;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.rider-details > p {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   12. DELIVERY INFORMATION CONTAINER
+======================================== */
+
+.rider-order-info {
+    display: grid;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 14px;
+
+    background: #f8f9fb;
+
+    border: 1px solid var(--rider-border);
+    border-radius: 14px;
+}
+
+
+/* ========================================
+   13. INFORMATION ROW
+======================================== */
+
+.rider-info-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-width: 0;
+}
+
+.rider-info-row + .rider-info-row {
+    padding-top: 12px;
+    border-top: 1px solid var(--rider-border);
+}
+
+
+/* ========================================
+   14. INFORMATION ICONS
+======================================== */
+
+.rider-info-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    background: var(--rider-primary-light);
+    color: var(--rider-primary);
+
+    border-radius: 12px;
+}
+
+.rider-info-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   15. INFORMATION TEXT
+======================================== */
+
+.rider-info-content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rider-info-content strong {
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.rider-info-content small {
+    font-size: 12px;
+    color: var(--rider-muted);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   16. PRODUCT IMAGE AND PRICE
+======================================== */
+
+.rider-product-image {
+    width: 56px;
+    height: 56px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    background: #eeeeee;
+    border-radius: 10px;
+}
+
+.rider-info-price {
+    flex-shrink: 0;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--rider-primary);
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   17. CONTACT BUTTONS
+======================================== */
+
+.rider-center .rider-contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: var(--rider-primary-light);
+    color: var(--rider-primary);
+
+    border: none;
+    border-radius: 11px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.rider-center .rider-contact-button:hover {
+    background: var(--rider-primary);
+    color: #ffffff;
+}
+
+.rider-contact-button:active {
+    transform: scale(.94);
+}
+
+.rider-contact-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   18. LEAFLET MAP
+======================================== */
+
+.rider-center .leaflet-container {
+    position: relative;
+
+    width: 100%;
+    min-height: 260px;
+
+    background: #e8ede7;
+
+    border: 1px solid var(--rider-border);
+    border-radius: 16px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   19. MAP ZOOM CONTROL
+======================================== */
+
+.rider-center .leaflet-control-zoom {
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: none !important;
+    border-radius: 12px !important;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+}
+
+
+/* ========================================
+   20. ZOOM BUTTONS
+======================================== */
+
+.rider-center .leaflet-control-zoom a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px !important;
+    height: 40px !important;
+
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    color: var(--rider-primary) !important;
+
+    font-family: Arial, sans-serif;
+    font-size: 24px !important;
+    font-weight: 500;
+
+    line-height: 1 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    text-decoration: none !important;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.rider-center .leaflet-control-zoom-in {
+    border-bottom: 1px solid #eeeeee !important;
+}
+
+.rider-center .leaflet-control-zoom a:hover {
+    background: var(--rider-primary-light) !important;
+    color: var(--rider-primary-dark) !important;
+}
+
+.rider-center .leaflet-control-zoom a:active {
+    background: var(--rider-primary) !important;
+    color: #ffffff !important;
+}
+
+.rider-center .leaflet-control-zoom a:focus-visible {
+    outline: 2px solid var(--rider-primary);
+    outline-offset: -3px;
+}
+
+.rider-center .leaflet-control-zoom a.leaflet-disabled {
+    background: #f8f9fa !important;
+    color: #b8bdc4 !important;
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   21. MAP CONTROL SPACING
+======================================== */
+
+.rider-center .leaflet-top .leaflet-control {
+    margin-top: 12px;
+}
+
+.rider-center .leaflet-left .leaflet-control {
+    margin-left: 12px;
+}
+
+.rider-center .leaflet-right .leaflet-control {
+    margin-right: 12px;
+}
+
+.rider-center .leaflet-bottom .leaflet-control {
+    margin-bottom: 12px;
+}
+
+
+/* ========================================
+   22. MAP ATTRIBUTION
+======================================== */
+
+.rider-center .leaflet-control-attribution {
+    background: rgba(255, 255, 255, .9);
+
+    padding: 3px 7px;
+
+    font-size: 10px;
+    border-radius: 6px 0 0 0;
+}
+
+.rider-center .leaflet-control-attribution a {
+    padding: 0;
+    color: var(--rider-primary-dark);
+}
+
+
+/* ========================================
+   23. BOTTOM NAVIGATION
+======================================== */
+
+.rider-nav {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 6px 4px
+        calc(6px + env(safe-area-inset-bottom));
+
+    background: rgba(255, 255, 255, .97);
+
+    backdrop-filter: blur(12px);
+
+    border-top: 1px solid var(--rider-border);
+
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, .04);
+}
+
+.rider-nav button {
+    flex: 1;
+
+    display: grid;
+    justify-items: center;
+    align-content: center;
+
+    gap: 4px;
+
+    max-width: 170px;
+    min-width: 0;
+
+    padding: 9px 4px;
+
+    background: transparent;
+    color: var(--rider-muted);
+
+    border: none;
+    border-radius: 12px;
+
+    white-space: nowrap;
+}
+
+.rider-nav button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.rider-nav .selected {
+    background: var(--rider-primary-light);
+    color: var(--rider-primary);
+}
+
+.rider-nav small {
+    font-size: 11px;
+}
+
+
+/* ========================================
+   24. NOTIFICATIONS AND LINKS
+======================================== */
+
+.rider-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.rider-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    background: var(--rider-primary);
+    border-radius: 50%;
+}
+
+.rider-error {
+    padding: 10px 12px;
+
+    background: #fef2f2;
+    color: #b91c1c;
+
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   25. DISABLED AND FOCUS STATES
+======================================== */
+
+.rider-center button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.rider-center button:focus-visible,
+.rider-center a:focus-visible {
+    outline: 2px solid var(--rider-primary);
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   26. TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .rider-body {
+        padding: 18px 14px;
+    }
+
+    .rider-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   27. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .rider-top {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .rider-top strong {
+        font-size: 15px;
+    }
+
+    .rider-top span {
+        max-width: 90px;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .rider-body {
+        padding: 14px 10px;
+        gap: 12px;
+    }
+
+    .rider-card {
+        padding: 13px;
+        border-radius: 14px;
+    }
+
+    .rider-hero {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .rider-hero h1 {
+        font-size: 23px;
+    }
+
+    .rider-stats {
+        gap: 10px;
+    }
+
+    .rider-stats strong {
+        font-size: 24px;
+    }
+
+    .rider-order-info {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .rider-info-row {
+        gap: 8px;
+    }
+
+    .rider-product-image {
+        width: 46px;
+        height: 46px;
+    }
+
+    .rider-info-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .rider-info-content strong {
+        font-size: 13px;
+    }
+
+    .rider-info-content small {
+        font-size: 11px;
+    }
+
+    .rider-info-price {
+        font-size: 12px;
+    }
+
+    .rider-center .rider-contact-button {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .rider-center .leaflet-container {
+        min-height: 240px;
+        border-radius: 12px;
+    }
+
+    .rider-center .leaflet-control-zoom a {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 22px !important;
+    }
+
+    .rider-nav small {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ========================================
+   28. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rider-center *,
+    .rider-center *::before,
+    .rider-center *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

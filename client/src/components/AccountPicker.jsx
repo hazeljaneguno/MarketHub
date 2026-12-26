@@ -1,0 +1,11 @@
+import React,{useEffect,useRef,useState} from 'react';
+import './account-picker.css';
+export default function AccountPicker({name,options,value,onChange,placeholder='Select account',required=false,disabled=false}){
+ const [local,setLocal]=useState(''),[open,setOpen]=useState(false),[query,setQuery]=useState('');const root=useRef(null),trigger=useRef(null),search=useRef(null);const selected=value??local;const current=options.find(o=>String(o.value)===String(selected));const filtered=options.filter(o=>`${o.label} ${o.detail||''}`.toLowerCase().includes(query.toLowerCase()));
+ useEffect(()=>{if(!open)return;search.current?.focus();const close=e=>{if(!root.current?.contains(e.target))setOpen(false)};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close)},[open]);
+ const choose=v=>{setLocal(v);onChange?.(v);setOpen(false);trigger.current?.focus()};
+ return <div className="account-picker" ref={root} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);trigger.current?.focus()}if(e.key==='ArrowDown'){e.preventDefault();const items=[...root.current.querySelectorAll('.account-option')];items[(items.indexOf(document.activeElement)+1)%items.length]?.focus()}if(e.key==='ArrowUp'){e.preventDefault();const items=[...root.current.querySelectorAll('.account-option')];items[(items.indexOf(document.activeElement)+items.length-1)%items.length]?.focus()}}}>
+ {name&&<input type="hidden" name={name} value={selected}/>}
+ <button ref={trigger} type="button" className="account-trigger" aria-expanded={open} disabled={disabled} onClick={()=>{setQuery('');setOpen(v=>!v)}}>{current?.label||placeholder}<span aria-hidden="true">{open?'⌃':'⌄'}</span></button>
+ {open&&<div className="account-menu"><input ref={search} aria-label="Search accounts" placeholder="Search..." value={query} onChange={e=>setQuery(e.target.value)}/>{!required&&<button type="button" className="account-option" onClick={()=>choose('')}>Clear selection</button>}{filtered.map(o=><button type="button" key={o.value} className={'account-option '+(String(selected)===String(o.value)?'chosen':'')} onClick={()=>choose(String(o.value))}><span>{o.label}{o.detail&&<small>{o.detail}</small>}</span>{String(selected)===String(o.value)&&<span>✓</span>}</button>)}{!filtered.length&&<small>No matching approved accounts</small>}</div>}</div>
+}

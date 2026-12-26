@@ -1,0 +1,1033 @@
+/* ========================================
+   1. MARKETHUB DESIGN SYSTEM
+======================================== */
+
+:root {
+    --accent: #e34b22;
+    --accent-dark: #bd3614;
+    --tint: #fff1eb;
+
+    --ink: #202735;
+    --muted: #657083;
+    --line: #e5e8ee;
+
+    --surface: #ffffff;
+    --canvas: #f5f7fa;
+
+    --shadow: 0 8px 28px #20273509;
+    --radius: 18px;
+
+    color-scheme: light;
+}
+
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui,
+        -apple-system, 'Segoe UI', sans-serif;
+
+    background: var(--canvas);
+    color: var(--ink);
+
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -.035em;
+    line-height: 1.25;
+}
+
+button,
+input,
+select,
+textarea {
+    transition:
+        background .16s ease,
+        color .16s ease,
+        border-color .16s ease,
+        box-shadow .16s ease,
+        transform .16s ease;
+}
+
+
+/* ========================================
+   3. PRIMARY BUTTONS
+======================================== */
+
+button {
+    background: var(--accent);
+    color: #ffffff;
+
+    border-radius: 11px;
+    min-height: 40px;
+}
+
+@media (hover: hover) {
+
+    button:hover:not(:disabled) {
+        filter: none;
+        background: var(--accent-dark);
+        color: #ffffff;
+    }
+
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f9ad94;
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   4. FORM CONTROLS
+======================================== */
+
+input,
+select,
+textarea {
+    border-color: var(--line);
+    border-radius: 11px;
+}
+
+input:hover,
+select:hover {
+    border-color: #b9c0cc;
+}
+
+.secondary {
+    background: var(--tint);
+    color: var(--accent-dark);
+}
+
+.secondary:hover:not(:disabled) {
+    background: #ffe0d2;
+    color: var(--accent-dark);
+}
+
+
+/* ========================================
+   5. MAIN HEADER
+======================================== */
+
+#root > header {
+    background: var(--surface);
+    color: var(--ink);
+
+    border-bottom: 1px solid var(--line);
+
+    padding-block: 15px;
+
+    box-shadow: 0 3px 16px #20273508;
+}
+
+.brand {
+    color: var(--accent);
+    letter-spacing: -1.1px;
+}
+
+.brand svg {
+    background: var(--accent);
+    color: #ffffff;
+
+    padding: 7px;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 13px;
+}
+
+.search {
+    background: #f3f5f8;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.search input {
+    background: transparent;
+}
+
+.identity {
+    font-weight: 650;
+}
+
+.identity small {
+    color: var(--muted);
+    text-transform: capitalize;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   6. MAIN NAVIGATION
+======================================== */
+
+#root > nav {
+    gap: 8px;
+    padding-block: 9px;
+}
+
+#root > nav button {
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   7. MAIN CONTENT
+======================================== */
+
+main {
+    max-width: 1320px;
+    padding-top: 30px;
+}
+
+
+/* ========================================
+   8. SEASONAL HERO BANNER
+======================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #a92d10 0%,
+        #e34b22 65%,
+        #f97b4e 100%
+    );
+
+    padding: clamp(26px, 5vw, 65px);
+
+    border-radius: 24px;
+
+    box-shadow: 0 14px 35px #e34b2224;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border: 1px solid #ffffff38;
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.hero::after {
+    width: 340px;
+    height: 340px;
+
+    right: -55px;
+    top: -100px;
+}
+
+.hero::before {
+    width: 460px;
+    height: 460px;
+
+    right: -115px;
+    top: -160px;
+}
+
+.hero p {
+    max-width: 480px;
+    color: #fff2eb;
+}
+
+.hero small {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+
+/* ========================================
+   9. CATEGORY FILTERS
+======================================== */
+
+.chips {
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.chips button {
+    border-radius: 999px;
+}
+
+
+/* ========================================
+   10. PRODUCT GRID
+======================================== */
+
+.products {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+
+    gap: 20px;
+}
+
+.product,
+.panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ========================================
+   11. EQUAL HEIGHT PRODUCT CARDS
+======================================== */
+
+.product {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+
+    background: var(--surface);
+    overflow: hidden;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+@media (hover: hover) {
+
+    .product:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 14px 32px #20273513;
+    }
+
+}
+
+
+/* ========================================
+   12. FIXED PRODUCT IMAGE HEIGHT
+======================================== */
+
+.product .photo {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: linear-gradient(
+        145deg,
+        #fff4ee,
+        #f9e2d7
+    );
+
+    overflow: hidden;
+}
+
+.product .photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* ========================================
+   13. PRODUCT DETAILS
+======================================== */
+
+.details {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 9px;
+}
+
+.details h3 {
+    font-size: 17px;
+    line-height: 22px;
+
+    height: 44px;
+
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+.details p {
+    font-size: 13px;
+    line-height: 18px;
+
+    height: 36px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+.details strong {
+    color: var(--accent-dark);
+    font-size: 23px;
+}
+
+.details small {
+    color: var(--muted);
+}
+
+.details button {
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* ========================================
+   14. PANELS AND STATISTICS
+======================================== */
+
+.panel {
+    padding: 22px;
+}
+
+.stats .panel {
+    border-top: 3px solid var(--accent);
+}
+
+.stats .panel h2 {
+    font-size: 30px;
+}
+
+.pill {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+
+/* ========================================
+   15. AUTHENTICATION
+======================================== */
+
+.auth {
+    max-width: 460px;
+
+    padding: 32px;
+    margin: 45px auto;
+
+    gap: 16px;
+}
+
+.auth h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.auth .auth-intro {
+    color: var(--muted);
+    margin: 0 0 8px;
+}
+
+.auth label {
+    display: grid;
+    gap: 6px;
+
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.auth input,
+.auth select {
+    width: 100%;
+}
+
+.error.panel {
+    background: #fff1f1;
+    border-color: #fecaca;
+}
+
+
+/* ========================================
+   16. ADMINISTRATOR LAYOUT
+======================================== */
+
+.admin-shell {
+    background: var(--canvas);
+
+    grid-template-columns:
+        250px minmax(0, 1fr);
+}
+
+.admin-sidebar {
+    padding: 24px 16px;
+}
+
+.admin-brand {
+    letter-spacing: -1px;
+}
+
+.admin-links button {
+    min-height: 44px;
+    border-radius: 11px;
+}
+
+.admin-logout:hover:not(:disabled) {
+    background: #f4f5f8;
+    color: var(--ink);
+}
+
+.admin-top {
+    box-shadow: 0 3px 12px #20273506;
+}
+
+.admin-main {
+    padding: 30px;
+}
+
+.admin-card {
+    padding: 22px;
+
+    border-radius: var(--radius);
+    border-color: var(--line);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ========================================
+   17. ADMINISTRATOR METRICS
+======================================== */
+
+.admin-metrics .admin-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-metrics .admin-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: -25px;
+    top: -30px;
+
+    width: 100px;
+    height: 100px;
+
+    background: var(--tint);
+    border-radius: 50%;
+
+    opacity: .65;
+    pointer-events: none;
+}
+
+.metric-icon {
+    border-radius: 13px;
+}
+
+.admin-table th {
+    background: #f7f8fa;
+    font-weight: 650;
+}
+
+.admin-table tbody tr:hover {
+    background: #fff9f6;
+}
+
+.bar-track i {
+    background: linear-gradient(
+        0deg,
+        #c63b15,
+        #ff855b
+    );
+
+    border-radius: 5px 5px 0 0;
+}
+
+.admin-empty {
+    background: #f8f9fb;
+
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.mh-form label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   18. MESSENGER
+======================================== */
+
+.mh-messenger {
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+
+    height: min(75dvh, 780px);
+}
+
+.mh-contacts {
+    background: #fcfcfd;
+    padding: 18px;
+}
+
+.mh-contact:hover {
+    background: #f2f4f7 !important;
+}
+
+.mh-contact.chosen {
+    background: var(--tint) !important;
+}
+
+.mh-chathead {
+    padding: 16px;
+    background: #ffffff;
+}
+
+.mh-scroll {
+    background: #f9fafc;
+    padding: 20px;
+}
+
+.mh-bubble {
+    background: #ffffff;
+
+    border: 1px solid var(--line);
+    border-radius: 17px 17px 17px 5px;
+
+    padding: 12px 15px;
+}
+
+.own .mh-bubble {
+    background: var(--accent);
+    border-color: var(--accent);
+
+    color: #ffffff;
+
+    border-radius: 17px 17px 5px 17px;
+}
+
+.mh-compose {
+    padding: 12px;
+    background: #ffffff;
+    gap: 6px;
+}
+
+.mh-compose input:not([type="file"]) {
+    background: #f5f6f8;
+    border-radius: 999px;
+}
+
+.mh-compose .mh-send {
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.mh-actions button {
+    min-height: 28px;
+}
+
+.mh-back {
+    min-height: 36px;
+}
+
+
+/* ========================================
+   19. FOOTER
+======================================== */
+
+footer {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   20. SHARED NAVIGATION COLOR FIX
+======================================== */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button {
+    background: transparent !important;
+    color: var(--muted) !important;
+
+    border: none;
+    box-shadow: none;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+
+/* ========================================
+   21. NAVIGATION ICON VISIBILITY
+======================================== */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button svg {
+    color: inherit !important;
+    stroke: currentColor;
+
+    flex-shrink: 0;
+}
+
+
+/* NAVIGATION LABELS */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button :is(small, .nav-label) {
+    color: inherit !important;
+}
+
+
+/* ========================================
+   22. NAVIGATION HOVER STATE
+======================================== */
+
+@media (hover: hover) {
+
+    :is(
+        #root > nav,
+        .mobile-nav,
+        .mobile-bottom-nav,
+        .customer-bottom-nav,
+        .rider-nav,
+        .admin-links
+    ) button:hover:not(:disabled) {
+
+        background: var(--tint) !important;
+        color: var(--accent-dark) !important;
+
+        filter: none;
+        box-shadow: none;
+    }
+
+}
+
+
+/* ========================================
+   23. SELECTED NAVIGATION PAGE
+======================================== */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button:is(
+    .active,
+    .selected,
+    [aria-current="page"],
+    [aria-selected="true"]
+) {
+    background: var(--tint) !important;
+    color: var(--accent-dark) !important;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   24. NAVIGATION PRESSED STATE
+======================================== */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button:active:not(:disabled) {
+
+    background: #ffe0d2 !important;
+    color: var(--accent-dark) !important;
+
+    transform: none;
+}
+
+
+/* ========================================
+   25. NAVIGATION KEYBOARD FOCUS
+======================================== */
+
+:is(
+    #root > nav,
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    .admin-links
+) button:focus-visible {
+
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+
+/* ========================================
+   26. NOTIFICATION BADGE COLORS
+======================================== */
+
+:is(
+    .mobile-nav,
+    .mobile-bottom-nav,
+    .customer-bottom-nav,
+    .rider-nav,
+    #root > nav
+) :is(
+    .notification-badge,
+    .unread-badge,
+    .nav-badge
+) {
+    background: var(--accent);
+    color: #ffffff !important;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    min-width: 16px;
+    min-height: 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ========================================
+   27. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+
+    .admin-shell {
+        display: block;
+    }
+
+    .admin-main {
+        padding: 16px;
+    }
+
+    .admin-card {
+        padding: 15px;
+    }
+
+    .admin-sidebar {
+        width: min(280px, 85vw);
+    }
+
+    .admin-top {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .auth {
+        margin: 20px auto;
+        padding: 24px;
+    }
+
+    .hero {
+        border-radius: 18px;
+    }
+
+    .products {
+        gap: 12px;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .details {
+        padding: 12px;
+    }
+
+    .details h3 {
+        font-size: 14px;
+        line-height: 20px;
+        height: 40px;
+    }
+
+    .details strong {
+        font-size: 19px;
+    }
+
+    .mh-scroll {
+        padding: 12px;
+    }
+
+    .mh-compose {
+        padding: 8px;
+        gap: 2px;
+    }
+
+    .mh-compose button {
+        min-height: 34px;
+    }
+
+    .mh-contacts {
+        padding: 12px;
+    }
+
+    .line {
+        overflow-wrap: anywhere;
+    }
+
+    .panel.line strong {
+        min-width: 100px;
+    }
+
+    .identity {
+        max-width: 40%;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* MOBILE BOTTOM NAVIGATION */
+
+    :is(
+        .mobile-nav,
+        .mobile-bottom-nav,
+        .customer-bottom-nav,
+        .rider-nav
+    ) button {
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        flex: 1;
+        gap: 5px;
+
+        min-width: 0;
+        min-height: 48px;
+
+        padding: 8px 4px;
+
+        border-radius: 11px;
+    }
+
+    :is(
+        .mobile-nav,
+        .mobile-bottom-nav,
+        .customer-bottom-nav,
+        .rider-nav
+    ) button svg {
+
+        width: 21px;
+        height: 21px;
+    }
+
+    :is(
+        .mobile-nav,
+        .mobile-bottom-nav,
+        .customer-bottom-nav,
+        .rider-nav
+    ) button :is(small, .nav-label) {
+
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+}
+
+
+/* ========================================
+   28. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
