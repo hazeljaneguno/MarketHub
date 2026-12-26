@@ -11,6 +11,7 @@ import { Server } from 'socket.io';
 import rateLimit from 'express-rate-limit';
 
 import api from './routes/api.js';
+import control from './routes/control.js';
 import messenger from './messenger/routes.js';
 import { attachMessenger } from './messenger/socket.js';
 import { User } from './models/index.js';
@@ -203,6 +204,7 @@ app.get('/health', (req, res) => {
 
 app.use('/api/messenger', express.json({limit:'2mb'}), messenger);
 app.use('/api/uploads', uploads);
+app.use('/api', control);
 app.use('/api', api);
 
 

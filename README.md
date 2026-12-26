@@ -59,3 +59,7 @@ Admin order details now expose Accept order, Start preparing and Ready for picku
 
 ## Usability refresh
 Responsive sign-in and registration, persistent field labels, accessible password toggle, clearer error messages, and shared storefront/navigation/notification styling. Existing Google credentials and API configuration are unchanged. Merge into the existing Git checkout; private environment files and dependencies are not included.
+
+
+## Restored admin center
+Quick Actions, Settings and campaign management are restored on top of the latest Google/PWA source. Campaigns support drafts, manual publishing, audience targeting, archive and expiration of storefront banners. Settings persist branding and seasonal banner preferences. Other settings tabs are informational. Quick actions navigate to management pages. No scheduled publishing or discounts are implemented.
