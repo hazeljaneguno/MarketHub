@@ -1,7 +1,95 @@
+# ========================================
+# 1. NODE.JS DEPENDENCIES
+# ========================================
+
 node_modules/
-dist/
+.npm/
+.pnpm-store/
+
+
+# ========================================
+# 2. ENVIRONMENT VARIABLES
+# ========================================
+
 .env
 .env.*
 !.env.example
+
+
+# ========================================
+# 3. GOOGLE AUTHENTICATION CREDENTIALS
+# ========================================
+
 client_secret*.json
+credentials.json
+service-account*.json
+serviceAccountKey.json
+google-credentials.json
+
+
+# ========================================
+# 4. PRIVATE KEYS AND CERTIFICATES
+# ========================================
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+
+# ========================================
+# 5. BUILD OUTPUT AND CACHE
+# ========================================
+
+dist/
+build/
+.vite/
+.cache/
+coverage/
+
+
+# ========================================
+# 6. DEPLOYMENT FILES
+# ========================================
+
+.vercel/
+.render/
+
+
+# ========================================
+# 7. LOG FILES
+# ========================================
+
 *.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# ========================================
+# 8. EDITOR CONFIGURATION
+# ========================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ========================================
+# 9. OPERATING SYSTEM FILES
+# ========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ========================================
+# 10. BACKUP AND TEMPORARY FILES
+# ========================================
+
+*.zip
+*.bak
+*.tmp
