@@ -56,3 +56,6 @@ Walk-in: seller dashboard publishes an optional shop pin; product details show d
 
 ## Admin order preparation fix
 Admin order details now expose Accept order, Start preparing and Ready for pickup. The API permits only sequential admin preparation transitions, preserves the rider assignment and notifies the rider when ready. Rider acceptance and start-delivery rules are unchanged. Restart both services. JSX parsing and backend syntax checked; live integration not tested.
+
+## Usability refresh
+Responsive sign-in and registration, persistent field labels, accessible password toggle, clearer error messages, and shared storefront/navigation/notification styling. Existing Google credentials and API configuration are unchanged. Merge into the existing Git checkout; private environment files and dependencies are not included.
