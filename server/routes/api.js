@@ -1,9 +1,31 @@
+import {OAuth2Client} from 'google-auth-library';
+import {randomBytes} from 'node:crypto';
 import {Router} from 'express';import bcrypt from 'bcryptjs';import jwt from 'jsonwebtoken';import mongoose from 'mongoose';import {User,Product,Order,Message,Notice,Category,RiderReview} from '../models/index.js';import {auth,role} from '../middleware/auth.js';
 async function orderMessage(q,o,to,event,from=q.user.id){if(!to||String(to)===String(from))return;try{await Message.create({from,to,order:o.id,event,text:event});for(const u of [from,to])q.app.get('io').to(String(u)).emit('messenger:update')}catch(e){console.error('Order message failed',e.message)}}
 const r=Router();const wrap=f=>(q,s,n)=>Promise.resolve(f(q,s,n)).catch(n);const fail=(m)=>{throw Object.assign(Error(m),{status:400})};const id=x=>String(x);const publicUser=u=>({id:u.id,name:u.name,avatar:u.avatar,email:u.email,role:u.role,approved:u.approved,phone:u.phone,address:u.address,shopName:u.shopName,vehicle:u.vehicle});const session=u=>({user:publicUser(u),token:jwt.sign({sub:u.id,ver:u.tokenVersion||0},process.env.JWT_SECRET,{expiresIn:'7d'})});
 async function notify(req,user,text){await Notice.create({user,text});req.app.get('io').to(id(user)).emit('update')}
 r.post('/register',wrap(async(q,s)=>{let {name,email,password,role='customer'}=q.body;if(!name||!/^\S+@\S+\.\S+$/.test(email||'')||typeof password!=='string'||password.length<8||!['customer','seller','rider'].includes(role))fail('Invalid registration');const u=await User.create({name,email:email.toLowerCase(),password:await bcrypt.hash(password,12),role,approved:role==='customer'});s.json(session(u))}));
-r.post('/login',wrap(async(q,s)=>{const u=await User.findOne({email:String(q.body.email).toLowerCase()});if(!u||!await bcrypt.compare(String(q.body.password),u.password))return s.status(401).json({error:'Invalid credentials'});s.json(session(u))}));
+r.post('/login',wrap(async(q,s)=>{const u=await User.findOne({email:String(q.body.email).toLowerCase()});if(!u||!u.password||!await bcrypt.compare(String(q.body.password),u.password))return s.status(401).json({error:'Invalid credentials'});s.json(session(u))}));
+// Google identity is bound to the immutable subject, never email alone.
+const googleClient = new OAuth2Client();
+r.post('/auth/google',wrap(async(q,s)=>{
+ const audience=process.env.GOOGLE_CLIENT_ID?.trim();
+ if(!audience)return s.status(503).json({error:'Google sign-in is not configured'});
+ const credential=q.body?.credential;
+ if(typeof credential!=='string'||credential.length>12000)return s.status(400).json({error:'Invalid Google credential'});
+ let profile;
+ try{profile=(await googleClient.verifyIdToken({idToken:credential,audience})).getPayload()}catch{return s.status(401).json({error:'Google sign-in could not be verified'})}
+ if(!profile?.sub||!profile.email||profile.email_verified!==true)return s.status(401).json({error:'Verified Google email required'});
+ const email=profile.email.trim().toLowerCase();
+ let u=await User.findOne({googleSub:profile.sub});
+ if(!u){
+  if(await User.exists({email}))return s.status(409).json({error:'This email already has an account. Sign in with your existing password.'});
+  try{u=await User.create({email,googleSub:profile.sub,name:profile.name||email.split('@')[0],avatar:profile.picture||'',password:await bcrypt.hash(randomBytes(32).toString('hex'),12),role:'customer',approved:true})}
+  catch(e){if(e.code!==11000)throw e;u=await User.findOne({googleSub:profile.sub});if(!u)return s.status(409).json({error:'Account already exists. Use your existing login.'})}
+ }
+ if(u.role!=='customer'||!u.approved)return s.status(403).json({error:'Google sign-in is unavailable for this account'});
+ s.json(session(u));
+}));
 r.get('/products',wrap(async(q,s)=>s.json(await Product.find({active:true}).sort('-createdAt'))));r.get('/shops/:id/walk-in',wrap(async(q,s)=>{const u=await User.findOne({_id:q.params.id,role:'seller',approved:true,'walkIn.enabled':true}).select('name shopName walkIn');s.json(u?{name:u.shopName||u.name,address:u.walkIn.address,pin:u.walkIn.pin}:null)}));r.use(auth);r.get('/me',(q,s)=>s.json(publicUser(q.user)));
 r.get('/users',role('admin'),wrap(async(q,s)=>s.json((await User.find()).map(publicUser))));r.patch('/users/:id',role('admin'),wrap(async(q,s)=>{const u=await User.findById(q.params.id);if(!u||u.role==='admin')fail('Invalid account');u.approved=Boolean(q.body.approved);await u.save();s.json(publicUser(u))}));
 r.get('/contacts',wrap(async(q,s)=>s.json(await User.find({_id:{$ne:q.user.id},approved:true,role:{$ne:'admin'}}).select('name role'))));

@@ -76,7 +76,7 @@ const server = createServer(app);
 
 const allowedOrigins = CLIENT_URL
     .split(',')
-    .map(origin => origin.trim())
+    .map(origin => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
 
@@ -111,6 +111,7 @@ const authLimiter = rateLimit({
 app.use('/api/login', authLimiter);
 
 app.use('/api/register', authLimiter);
+app.use('/api/auth/google', authLimiter);
 
 
 /* ========================================
