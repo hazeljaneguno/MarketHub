@@ -12,7 +12,7 @@ const links = [
     ['Customers', Users],
     ['Riders', Bike],
     ['Payments', Wallet],
-    ['Chat', MessageCircle],
+    ['Messages', MessageCircle],
     ['Notifications', Bell],
     ['Announcements', Megaphone],
     ['Reports', ChartColumn],
@@ -129,22 +129,51 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                         MANAGEMENT
                     </small>
 
-                    {links.map(([name, Icon]) => (<button type="button" key={name} className={tab === name ? 'selected' : ''} aria-label={name} aria-current={tab === name ? 'page' : undefined} title={collapsed && !mobile
-                ? name
-                : undefined} onClick={() => navigate(name)}>
+                    {links.map(([name, Icon]) => {
 
-                            <Icon size={20}/>
+    const label = name === 'Messages'
+        ? 'Chat'
+        : name;
 
-                            <span className="admin-link-text">
-                                {name}
-                            </span>
+    return (
 
-                            {name === 'Notifications' &&
-                unread > 0 && (<b className="admin-notice-count">
-                                        {unread > 99 ? '99+' : unread}
-                                    </b>)}
+        <button
+            type="button"
+            key={name}
+            className={tab === name ? 'selected' : ''}
+            aria-label={label}
+            aria-current={
+                tab === name ? 'page' : undefined
+            }
+            title={
+                collapsed && !mobile
+                    ? label
+                    : undefined
+            }
+            onClick={() => navigate(name)}
+        >
 
-                        </button>))}
+            <Icon size={20} />
+
+            <span className="admin-link-text">
+                {label}
+            </span>
+
+            {name === 'Notifications' && unread > 0 && (
+
+                <b className="admin-notice-count">
+
+                    {unread > 99 ? '99+' : unread}
+
+                </b>
+
+            )}
+
+        </button>
+
+    );
+
+})}
 
                 </nav>
 
@@ -196,7 +225,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
 
                     <div className="admin-top-title">
 
-                        <strong>{tab==='Messenges'?'Chat':tab}</strong>
+                        <strong>{tab==='Messages'?'Chat':tab}</strong>
 
                         <small>MarketHub Admin Center</small>
 
