@@ -854,3 +854,31 @@
 @media (prefers-reduced-motion: reduce) {
     .admin-chart .bar-track > i { transition: none; }
 }
+
+/* Paid order chart: isolate layout from shared button and text styles. */
+.admin-sales-card { min-width: 0; container-type: inline-size; }
+.admin-sales-card .admin-chart { grid-template-rows: minmax(0,1fr); gap: 4px; }
+.admin-sales-card .admin-chart > .admin-chart-column {
+    grid-template-rows: 28px minmax(0,1fr) 22px;
+    min-width: 0; min-height: 0; gap: 5px;
+}
+.admin-sales-card .admin-chart .admin-chart-value {
+    display: block; width: 100%; min-width: 0; max-width: 100%;
+    height: 28px; min-height: 0; padding: 0; margin: 0;
+    border: 0; border-radius: 4px; box-shadow: none;
+    background: transparent !important; color: #475569 !important;
+    font-size: 11px; line-height: 28px; font-weight: 500;
+    font-variant-numeric: tabular-nums; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    overflow-wrap: normal; word-break: normal;
+}
+.admin-sales-card .admin-chart .admin-chart-value[aria-pressed="true"] {
+    background: #fff1eb !important; color: #bd3614 !important;
+}
+.admin-sales-card .admin-chart .bar-track { align-self: stretch; height: 100%; min-height: 0; }
+.admin-sales-card .admin-chart .admin-chart-day { white-space: nowrap; line-height: 22px; }
+.admin-chart-selected { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@container (max-width: 420px) {
+    .admin-sales-card .admin-chart { gap: 2px; }
+    .admin-sales-card .admin-chart .admin-chart-value { font-size: clamp(8px, 2.7cqi, 11px); }
+}
