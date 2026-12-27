@@ -1,3 +1,664 @@
 .admin-shell{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr);background:#f5f6fa}.admin-sidebar{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid #e8e9ef;display:flex;flex-direction:column;padding:20px 14px;z-index:1200}.admin-brand{color:#ed542c;font-size:23px;font-weight:800;padding:8px 10px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-brand small{width:100%;font-size:10px;letter-spacing:2px;color:#858997}.admin-links{display:grid;gap:4px;overflow:auto}.admin-links button,.admin-logout{background:transparent;color:#555d6c;justify-content:flex-start;text-align:left;font-weight:500}.admin-links .selected{background:#fff0e9;color:#d9441b;font-weight:700}.admin-logout{margin-top:auto}.admin-dot{width:7px;height:7px;border-radius:50%;background:#ed542c;margin-left:auto}.admin-body{min-width:0}.admin-top{position:sticky;top:0;z-index:1000;background:white;border-bottom:1px solid #e8e9ef;display:flex;align-items:center;gap:12px;padding:14px 24px;min-height:70px}.admin-top-right{margin-left:auto;display:flex;align-items:center;gap:12px}.admin-top-right button,.admin-menu{background:#fff0e9;color:#ed542c;padding:9px}.admin-top-right small{display:block;color:#777;font-size:11px}.admin-avatar{background:#ed542c;color:white;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700}.admin-menu,.admin-overlay{display:none}.admin-main{max-width:1500px;padding:26px;min-height:80vh}.admin-main h1{font-size:28px;margin:0 0 8px}.admin-main h2{font-size:17px;margin:0}.admin-main p{color:#737987;margin:6px 0}.admin-heading,.admin-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.admin-heading{margin-bottom:18px}.admin-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.admin-card{background:white;border:1px solid #e8e9ef;border-radius:14px;padding:18px;min-width:0;margin-bottom:14px}.admin-metrics .admin-card{display:flex;flex-direction:column;gap:10px;margin:0}.metric-icon{background:#fff0e9;color:#ed542c;width:40px;height:40px;border-radius:11px;display:grid;place-items:center}.admin-card small{color:#737987}.admin-metrics strong{font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere}.admin-columns{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.admin-chart{height:180px;display:flex;gap:8px;align-items:stretch;margin-top:20px}.admin-chart>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.admin-chart small{font-size:10px;overflow-wrap:anywhere}.bar-track{flex:1;width:65%;background:#f6f6f8;display:flex;align-items:flex-end;border-radius:6px;overflow:hidden}.bar-track i{width:100%;background:#ed542c}.admin-status,.admin-approval{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}.admin-approval{width:100%;background:white;color:#d9441b}.admin-table{overflow:auto}.admin-table table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}.admin-table th,.admin-table td{padding:12px;border-bottom:1px solid #eee}.admin-table th{font-size:12px;color:#737987}.admin-empty{text-align:center;padding:32px;color:#737987}.admin-main>input{margin:12px 0;width:min(100%,360px)}@media(max-width:1050px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-columns{grid-template-columns:1fr}}@media(max-width:760px){.admin-shell{display:block}.admin-sidebar{position:fixed;left:0;top:0;width:235px;transform:translateX(-100%);transition:transform .2s}.admin-sidebar.open{transform:translateX(0)}.admin-overlay{display:block;position:fixed;inset:0;background:#0006;z-index:1100;border-radius:0}.admin-menu{display:inline-flex}.admin-top{padding:12px}.admin-main{padding:14px}.admin-top-right>span:last-child{display:none}.admin-card{padding:13px}.admin-main h1{font-size:24px}}
 .admin-legacy>header,.admin-legacy>nav,.admin-legacy>footer{display:none}.admin-legacy>main{padding:0;min-height:0;max-width:none}.admin-legacy .panel{overflow-wrap:anywhere}
 .mh-manage{display:grid;gap:16px}.mh-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.mh-form h2,.mh-form .line{grid-column:1/-1}.mh-form label,.mh-manage form label{display:grid;gap:6px;text-transform:capitalize;font-size:14px}.mh-manage textarea{width:100%;min-height:90px;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit}.mh-row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mh-details{display:grid;grid-template-columns:minmax(85px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.mh-details dt{font-weight:600;text-transform:capitalize}.mh-details dd{margin:0}.mh-product-image{max-width:200px;max-height:200px;object-fit:contain}.mh-manage input,.mh-manage select{min-width:0;width:100%}
+
+/* ========================================
+   1. RESPONSIVE ADMIN SHELL
+======================================== */
+
+.admin-shell {
+    --admin-sidebar-width: 250px;
+    --admin-sidebar-collapsed: 76px;
+    --admin-accent: #bd3614;
+    --admin-tint: #fff1eb;
+    --admin-muted: #657083;
+
+    display: grid;
+
+    grid-template-columns:
+        var(--admin-sidebar-width)
+        minmax(0, 1fr);
+
+    min-height: 100dvh;
+
+    background: #f5f7fa;
+
+    transition: grid-template-columns .22s ease;
+}
+
+.admin-shell.collapsed {
+    grid-template-columns:
+        var(--admin-sidebar-collapsed)
+        minmax(0, 1fr);
+}
+
+
+/* ========================================
+   2. SIDEBAR
+======================================== */
+
+.admin-shell .admin-sidebar {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100dvh;
+    min-width: 0;
+
+    padding: 18px 12px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #e5e8ee;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    z-index: 1200;
+}
+
+
+/* ========================================
+   3. SIDEBAR BRAND
+======================================== */
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    gap: 10px;
+
+    padding: 8px 4px 22px;
+
+    min-width: 0;
+}
+
+.admin-brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: #e34b22;
+    color: #ffffff;
+
+    border-radius: 13px;
+}
+
+.admin-brand-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.admin-brand-text strong {
+    color: #bd3614;
+    font-size: 21px;
+    white-space: nowrap;
+}
+
+.admin-brand-text small {
+    color: #657083;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+}
+
+.admin-sidebar-close {
+    display: none;
+}
+
+
+/* ========================================
+   4. NAVIGATION ITEMS
+======================================== */
+
+.admin-links {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    gap: 4px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #e5c3b5 transparent;
+}
+
+.admin-nav-label {
+    display: block;
+
+    padding: 10px 12px;
+
+    color: #8992a1;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.admin-shell .admin-links button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: transparent !important;
+    color: #657083 !important;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.admin-links button svg {
+    flex-shrink: 0;
+    color: inherit;
+}
+
+.admin-link-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-shell .admin-links button:hover:not(:disabled) {
+    background: #f5f7fa !important;
+    color: #202735 !important;
+}
+
+.admin-shell .admin-links button.selected {
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   5. NOTIFICATION COUNTER
+======================================== */
+
+.admin-notice-count {
+    display: grid;
+    place-items: center;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 4px;
+
+    background: #bd3614;
+    color: #ffffff;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   6. COLLAPSED DESKTOP SIDEBAR
+======================================== */
+
+.admin-shell.collapsed .admin-brand {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.admin-shell.collapsed :is(
+    .admin-brand-text,
+    .admin-nav-label,
+    .admin-link-text
+) {
+    display: none;
+}
+
+.admin-shell.collapsed .admin-links button,
+.admin-shell.collapsed .admin-logout {
+    justify-content: center;
+
+    gap: 0;
+    padding: 12px 0;
+}
+
+.admin-shell.collapsed .admin-notice-count {
+    position: absolute;
+
+    top: 3px;
+    right: 3px;
+
+    min-width: 16px;
+    height: 16px;
+
+    font-size: 9px;
+}
+
+
+/* ========================================
+   7. SIDEBAR FOOTER
+======================================== */
+
+.admin-sidebar-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+
+    border-top: 1px solid #e5e8ee;
+}
+
+.admin-shell .admin-logout {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: transparent !important;
+    color: #b91c1c !important;
+
+    border: none;
+    border-radius: 10px;
+}
+
+.admin-shell .admin-logout:hover {
+    background: #fff1f1 !important;
+}
+
+
+/* ========================================
+   8. MAIN CONTENT
+======================================== */
+
+.admin-body {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-main {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 24px;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   9. TOP HEADER
+======================================== */
+
+.admin-top {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    min-height: 68px;
+
+    padding: 12px 24px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e8ee;
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.admin-top-title {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.admin-top-title strong {
+    font-size: 15px;
+    color: #202735;
+}
+
+.admin-top-title small {
+    color: #657083;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   10. SIDEBAR TOGGLE
+======================================== */
+
+.admin-shell .admin-menu {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: #f5f7fa !important;
+    color: #596579 !important;
+
+    border: none;
+    border-radius: 11px;
+
+    cursor: pointer;
+}
+
+.admin-shell .admin-menu:hover {
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+}
+
+
+/* ========================================
+   11. HEADER NOTIFICATIONS
+======================================== */
+
+.admin-top-right {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-left: auto;
+
+    min-width: 0;
+}
+
+.admin-top-right .admin-notification-button {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: none;
+    border-radius: 12px;
+}
+
+.admin-notification-button b {
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    min-width: 18px;
+    height: 18px;
+
+    padding: 0 4px;
+
+    background: #bd3614;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+
+    font-size: 10px;
+    line-height: 14px;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   12. PERFECT CIRCULAR AVATAR
+======================================== */
+
+.admin-shell .admin-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    padding: 0 !important;
+    margin: 0;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: none;
+    border-radius: 50%;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.admin-shell .admin-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 50%;
+}
+
+.admin-top-right .admin-account-name {
+    display: grid;
+    gap: 3px;
+
+    padding: 4px;
+
+    background: transparent !important;
+    color: #202735 !important;
+
+    border: none;
+
+    text-align: left;
+    box-shadow: none;
+}
+
+.admin-account-name strong {
+    font-size: 13px;
+}
+
+.admin-account-name small {
+    color: #657083;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   13. MOBILE SIDEBAR
+======================================== */
+
+.admin-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+
+    .admin-shell,
+    .admin-shell.collapsed {
+        display: block;
+        min-height: 100dvh;
+    }
+
+    .admin-shell .admin-sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: min(280px, 85vw);
+        height: 100dvh;
+
+        padding: 16px 12px;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform .24s ease,
+            visibility .24s;
+
+        box-shadow: 8px 0 30px #20273518;
+    }
+
+    .admin-shell .admin-sidebar.open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .admin-sidebar-close {
+        display: grid;
+        place-items: center;
+
+        width: 32px;
+        height: 32px;
+        min-height: 32px;
+
+        margin-left: auto;
+        padding: 0;
+
+        background: transparent !important;
+        color: #657083 !important;
+
+        border: none;
+        border-radius: 50%;
+    }
+
+    .admin-shell .admin-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        padding: 0;
+
+        background: rgba(15, 23, 42, .45) !important;
+
+        border: none;
+        border-radius: 0;
+
+        backdrop-filter: blur(2px);
+
+        z-index: 1100;
+    }
+
+    .admin-top {
+        gap: 10px;
+        padding: 10px 12px;
+        min-height: 62px;
+    }
+
+    .admin-top-title small {
+        display: none;
+    }
+
+    .admin-top-right .admin-account-name {
+        display: none;
+    }
+
+    .admin-top-right {
+        gap: 8px;
+    }
+
+    .admin-main {
+        padding: 14px 12px 24px;
+    }
+
+    .admin-main h1 {
+        font-size: 23px;
+    }
+
+    .admin-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .admin-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-card {
+        padding: 14px;
+    }
+
+}
+
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+.admin-shell button:focus-visible {
+    outline: 2px solid #bd3614;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-shell,
+    .admin-sidebar,
+    .admin-shell button {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

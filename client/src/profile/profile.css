@@ -1,0 +1,964 @@
+/* ========================================
+   1. PROFILE DESIGN SYSTEM
+======================================== */
+
+.mh-profile-page {
+    --profile-accent: #bd3614;
+    --profile-tint: #fff1eb;
+    --profile-text: #202735;
+    --profile-muted: #657083;
+    --profile-border: #e5e8ee;
+
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 12px 0 90px;
+
+    display: grid;
+    gap: 16px;
+
+    color: var(--profile-text);
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   2. TYPOGRAPHY
+======================================== */
+
+.mh-profile-page :is(h1, h2, h3, p) {
+    margin: 0;
+}
+
+.mh-profile-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.mh-profile-page h2 {
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.mh-profile-page h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mh-profile-muted {
+    color: var(--profile-muted);
+    font-size: 14px;
+}
+
+.mh-profile-role {
+    text-transform: capitalize;
+}
+
+
+/* ========================================
+   3. PROFILE CARD
+======================================== */
+
+.mh-profile-card {
+    display: grid;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--profile-border);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px #20273508;
+
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   4. PROFILE SUMMARY
+======================================== */
+
+.mh-profile-summary {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    min-width: 0;
+}
+
+.mh-profile-summary > div {
+    min-width: 0;
+}
+
+.mh-profile-summary > img,
+.mh-profile-avatar {
+    display: block;
+
+    width: 64px;
+    height: 64px;
+
+    min-width: 64px;
+    min-height: 64px;
+
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.mh-profile-summary > img {
+    background: transparent;
+}
+
+.mh-profile-avatar {
+    display: grid;
+    place-items: center;
+
+    background: var(--profile-tint);
+    color: var(--profile-accent);
+}
+
+.mh-profile-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+
+/* ========================================
+   5. PROFILE PICTURE UPLOAD
+======================================== */
+
+.mh-profile-page .profile-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 18px;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #fafbfc;
+
+    border: 1px dashed #e5d5ce;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   6. COMPACT IMAGE PREVIEW
+======================================== */
+
+.mh-profile-page .profile-upload-preview {
+    position: relative;
+
+    width: 88px;
+    height: 88px;
+
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border-radius: 50%;
+}
+
+.mh-profile-page .profile-upload-preview img,
+.mh-profile-page .profile-upload > img {
+    display: block;
+
+    width: 88px;
+    height: 88px;
+
+    max-width: 88px;
+    max-height: 88px;
+
+    padding: 0;
+    margin: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+}
+
+
+/* ========================================
+   7. CAMERA ICON
+======================================== */
+
+.profile-camera {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    background: #bd3614;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    box-sizing: border-box;
+}
+
+.profile-camera svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ========================================
+   8. CUSTOM CHANGE PHOTO BUTTON
+======================================== */
+
+.profile-change-photo {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: fit-content;
+    min-height: 40px;
+
+    padding: 10px 16px;
+
+    background: #fff1eb;
+    color: #bd3614;
+
+    border: 1px solid #f4d5c7;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.profile-change-photo:hover {
+    background: #ffe0d2;
+}
+
+.profile-change-photo:focus-within {
+    outline: 2px solid #bd3614;
+    outline-offset: 3px;
+}
+
+.profile-change-photo input[type="file"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: 0;
+
+    opacity: 0;
+    overflow: hidden;
+}
+
+
+/* ========================================
+   9. DEFAULT FILE INPUT IMPROVEMENT
+======================================== */
+
+.mh-profile-page input[type="file"] {
+    max-width: 100%;
+    min-width: 0;
+
+    font-size: 12px;
+    color: #657083;
+
+    box-sizing: border-box;
+}
+
+.mh-profile-page input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 8px;
+
+    background: #fff1eb;
+    color: #bd3614;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.mh-profile-page input[type="file"]::file-selector-button:hover {
+    background: #ffe0d2;
+}
+
+
+/* ========================================
+   10. UPLOAD INFORMATION
+======================================== */
+
+.mh-profile-page .profile-upload small {
+    color: var(--profile-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ========================================
+   11. ACCOUNT INFORMATION
+======================================== */
+
+.mh-profile-info {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--profile-border);
+}
+
+.mh-profile-info > svg {
+    color: var(--profile-accent);
+    flex-shrink: 0;
+}
+
+.mh-profile-info > div {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mh-profile-info small {
+    color: var(--profile-muted);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   12. PROFILE ACTION BUTTONS
+======================================== */
+
+.mh-profile-page button:is(
+    .mh-profile-action,
+    .mh-profile-back
+) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: none;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.mh-profile-page button.mh-profile-back {
+    width: fit-content;
+}
+
+.mh-profile-page button:is(
+    .mh-profile-action,
+    .mh-profile-back
+):hover:not(:disabled) {
+    background: #ffe0d2 !important;
+    color: #bd3614 !important;
+}
+
+
+/* ========================================
+   13. HEADER PROFILE ENTRY
+======================================== */
+
+.profile-entry.identity {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    padding: 4px 8px;
+
+    background: transparent !important;
+    color: inherit !important;
+
+    border: none;
+    box-shadow: none;
+}
+
+.profile-entry.identity:hover:not(:disabled) {
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+}
+
+
+/* ========================================
+   14. HEADER AVATAR
+======================================== */
+
+.profile-entry img,
+.profile-initial {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    min-width: 32px;
+    min-height: 32px;
+
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+
+    overflow: hidden;
+}
+
+.profile-entry img {
+    background: transparent;
+}
+
+.profile-initial {
+    display: grid;
+    place-items: center;
+
+    background: #fff1eb;
+    color: #bd3614;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   15. HEADER PROFILE NAME
+======================================== */
+
+.profile-entry-name {
+    display: grid;
+    gap: 2px;
+
+    min-width: 0;
+
+    text-align: left;
+    overflow: hidden;
+}
+
+.profile-entry-name > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-entry-name small {
+    text-transform: capitalize;
+}
+
+
+/* ========================================
+   16. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .mh-profile-page {
+        gap: 12px;
+        padding: 10px 0 100px;
+    }
+
+    .mh-profile-page h1 {
+        font-size: 23px;
+    }
+
+    .mh-profile-card {
+        padding: 16px;
+        gap: 14px;
+
+        border-radius: 14px;
+    }
+
+    .mh-profile-summary {
+        gap: 12px;
+    }
+
+    .mh-profile-summary > img,
+    .mh-profile-avatar {
+        width: 56px;
+        height: 56px;
+
+        min-width: 56px;
+        min-height: 56px;
+    }
+
+    .mh-profile-page .profile-upload {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .mh-profile-page .profile-upload-preview,
+    .mh-profile-page .profile-upload-preview img,
+    .mh-profile-page .profile-upload > img {
+        width: 76px;
+        height: 76px;
+
+        max-width: 76px;
+        max-height: 76px;
+    }
+
+    .profile-entry-name {
+        display: none;
+    }
+
+    .customer-bottom button small {
+        font-size: 10px;
+    }
+
+    .customer-bottom button {
+        min-width: 0;
+    }
+
+}
+
+
+/* ========================================
+   17. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mh-profile-page *,
+    .profile-entry {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+/* ========================================
+   PROFILE PAGE HEADER
+======================================== */
+
+.mh-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mh-profile-heading > div {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mh-profile-page .mh-profile-heading
+button.mh-profile-back {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+
+    padding: 0;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+
+/* ========================================
+   PROFILE SUMMARY
+======================================== */
+
+.mh-profile-summary-text {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mh-profile-summary > img,
+.mh-profile-avatar {
+    width: 64px;
+    height: 64px;
+
+    min-width: 64px;
+    min-height: 64px;
+
+    max-width: 64px;
+    max-height: 64px;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    margin: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   PROFILE UPLOAD SECTION
+======================================== */
+
+.mh-profile-upload-section {
+    display: grid;
+    gap: 12px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #e5e8ee;
+}
+
+.mh-profile-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mh-profile-section-title svg {
+    color: #bd3614;
+}
+
+
+/* ========================================
+   COMPACT IMAGE UPLOAD CONTAINER
+======================================== */
+
+.mh-profile-upload {
+    width: 100%;
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #fafbfc;
+
+    border: 1px dashed #e5d5ce;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+}
+
+.mh-profile-upload > div,
+.mh-profile-upload > label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   FIX LARGE IMAGE PREVIEW
+======================================== */
+
+.mh-profile-page .mh-profile-upload img {
+    display: block !important;
+
+    width: 88px !important;
+    height: 88px !important;
+
+    min-width: 88px !important;
+    min-height: 88px !important;
+
+    max-width: 88px !important;
+    max-height: 88px !important;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover !important;
+    object-position: center !important;
+
+    border-radius: 50% !important;
+    border: none;
+
+    padding: 0 !important;
+    margin: 0 auto !important;
+
+    background: transparent !important;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   FILE INPUT DESIGN
+======================================== */
+
+.mh-profile-upload input[type="file"] {
+    display: block;
+
+    width: 100%;
+    max-width: 320px;
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 6px;
+
+    background: #ffffff;
+    color: #657083;
+
+    border: 1px solid #e5e8ee;
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    box-sizing: border-box;
+}
+
+.mh-profile-upload input[type="file"]
+::file-selector-button {
+    background: #fff1eb;
+    color: #bd3614;
+}
+
+.mh-profile-upload input[type="file"]::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 8px;
+
+    background: #fff1eb;
+    color: #bd3614;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.mh-profile-upload input[type="file"]::file-selector-button:hover {
+    background: #ffe0d2;
+}
+
+
+/* ========================================
+   UPLOAD TEXT
+======================================== */
+
+.mh-profile-upload label,
+.mh-profile-upload small {
+    color: #657083;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.mh-profile-upload label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* ========================================
+   ACCOUNT INFORMATION ICONS
+======================================== */
+
+.mh-profile-info-icon {
+    display: grid !important;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: #fff1eb;
+    color: #bd3614;
+
+    border-radius: 12px;
+}
+
+.mh-profile-info strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mh-profile-approved {
+    color: #15803d;
+}
+
+.mh-profile-pending {
+    color: #b45309;
+}
+
+
+/* ========================================
+   ORDERS SECTION
+======================================== */
+
+.mh-profile-orders-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.mh-profile-orders-heading > div:first-child {
+    display: grid;
+    gap: 5px;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.mh-profile-action span {
+    flex: 1;
+    text-align: left;
+}
+
+.mh-profile-action svg {
+    flex-shrink: 0;
+}
+
+.mh-profile-page button.mh-profile-logout {
+    background: #fff1f1 !important;
+    color: #b91c1c !important;
+
+    border: 1px solid #fee2e2;
+}
+
+.mh-profile-page button.mh-profile-logout:hover {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .mh-profile-heading {
+        gap: 10px;
+    }
+
+    .mh-profile-summary > img,
+    .mh-profile-avatar {
+        width: 56px;
+        height: 56px;
+
+        min-width: 56px;
+        min-height: 56px;
+
+        max-width: 56px;
+        max-height: 56px;
+    }
+
+    .mh-profile-upload {
+        padding: 14px;
+    }
+
+    .mh-profile-page .mh-profile-upload img {
+        width: 76px !important;
+        height: 76px !important;
+
+        min-width: 76px !important;
+        min-height: 76px !important;
+
+        max-width: 76px !important;
+        max-height: 76px !important;
+    }
+
+    .mh-profile-upload input[type="file"] {
+        max-width: 100%;
+    }
+
+    .mh-profile-info-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+}

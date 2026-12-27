@@ -27,7 +27,7 @@ r.post('/:peer',wrap(async(q,s)=>{
  if(replyTo&&(!valid(replyTo)||!await Message.exists({_id:replyTo,...pair(q.user.id,q.peer)})))fail('Invalid reply');
  if(product&&(!valid(product)||!await Product.exists({_id:product,active:true})))fail('Invalid product');
  if(order){if(!valid(order))fail('Invalid order');const o=await Order.findById(order);const members=o?[o.customer,o.seller,o.rider].map(String):[];if(!members.includes(q.user.id)||!members.includes(q.peer))fail('Order sharing requires both participants',403)}
- const m=await Message.create({from:q.user.id,to:q.peer,text,image,replyTo,product,order,forwarded,clientId});if(q.peer!==q.user.id)await Notice.create({user:q.peer,text:'New message from '+q.user.name});emit(q,[q.user.id,q.peer]);q.app.get('io').to(q.peer).emit('update');s.json(m);
+ const m=await Message.create({from:q.user.id,to:q.peer,text,image,replyTo,product,order,forwarded,clientId});if(q.peer!==q.user.id)await Notice.create({user:q.peer,text:'New message from '+q.user.name,type:'message',senderId:q.user.id,messageId:m.id});emit(q,[q.user.id,q.peer]);q.app.get('io').to(q.peer).emit('update');s.json(m);
 }));
 r.post('/:peer/reaction',wrap(async(q,s)=>{const {message,emoji}=q.body;if(!valid(message)||!['👍','❤️','😂','😮','😢','😡',''].includes(emoji))fail('Invalid reaction');const m=await Message.findOne({_id:message,...pair(q.user.id,q.peer)});if(!m)fail('Message not found',404);m.reactions=m.reactions.filter(x=>String(x.user)!==q.user.id);if(emoji)m.reactions.push({user:q.user.id,emoji});await m.save();emit(q,[q.user.id,q.peer]);s.json(m)}));
 export default r;
