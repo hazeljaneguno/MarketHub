@@ -1,5 +1,5 @@
-import React,{useState} from 'react';
-import {ArrowLeft,Search,BookOpen,ChevronRight} from 'lucide-react';
+import React,{useState,useEffect,useRef} from 'react';
+import {ArrowLeft,Search,BookOpen,ChevronRight,Info,ShieldCheck,FileText,Truck,PackageCheck,Store,Bike,Headset} from 'lucide-react';
 import './support.css';
 const policies={
  'About MarketHub':'MarketHub connects independent sellers, buyers and delivery riders. Sellers manage listings and prepare orders; assigned riders handle delivery.',
@@ -13,4 +13,32 @@ const policies={
 };
 const guides={customer:[['Place an order','Shop > choose product > Add to cart > Cart > Place order','Mamili sa Shop, idagdag sa Cart at piliin ang Place order.','Shop'],['Track an order','Orders > select your order and view delivery information.','Buksan ang Orders upang makita ang kalagayan ng order.','Orders']],seller:[['Add products','Products > fill in product information > Add product.','Sa Products, ilagay ang detalye at idagdag ang produkto.','Products'],['Prepare orders','Orders > Confirmed > Preparing > Ready for pickup.','Sa Orders, kumpirmahin at ihanda ang order.','Orders']],rider:[['Assigned deliveries','Deliveries > open an assigned order and follow the next action.','Buksan ang Deliveries at sundin ang susunod na hakbang.','Deliveries']],admin:[['Manage accounts','Sellers or Riders > review account > Approve.','Suriin ang account bago aprubahan.','Sellers'],['Publish updates','Announcements > create draft > Publish.','Gumawa ng draft at piliin ang Publish.','Announcements']]};
 export function SupportLinks({onOpen}){return <div className="mh-support-links">{['Help Center','About MarketHub','Privacy Policy','Terms and Conditions','Returns and refunds','Shipping and delivery','Contact support'].map(x=><button type="button" key={x} onClick={()=>onOpen(x)}>{x}</button>)}</div>}
-export default function SupportCenter({page,role='customer',onBack,onNavigate,onOpen}){const [query,Q]=useState(''),[fil,F]=useState(false);return <section className="mh-support" aria-labelledby="mh-support-title"><button type="button" className="secondary" onClick={onBack}><ArrowLeft size={18}/> Back</button><h1 id="mh-support-title">{page}</h1>{page==='Help Center'?<><p>Find the next step for your account.</p><label><Search size={17}/> Search guides<input value={query} onChange={e=>Q(e.target.value)}/></label><button type="button" className="secondary" onClick={()=>F(!fil)}>{fil?'English':'Filipino'}</button>{(guides[role]||guides.customer).filter(g=>g.join(' ').toLowerCase().includes(query.toLowerCase())).map(g=><details key={g[0]}><summary><BookOpen size={19}/><span>{g[0]}</span><ChevronRight size={17} className="mh-guide-arrow"/></summary><p>{g[fil?2:1]}</p>{onNavigate&&<button type="button" onClick={()=>onNavigate(g[3])}>Go to {g[3]==='Messages'?'Chat':g[3]}</button>}</details>)}<SupportLinks onOpen={onOpen}/>{['Seller agreement','Rider agreement'].map(x=><button type="button" className="secondary" key={x} onClick={()=>onOpen(x)}>{x}</button>)}</>:<><div className="mh-policy-content"><p>{policies[page]}</p></div></>}</section>}
+const topics = [
+ ['Help Center', BookOpen], ['About MarketHub', Info],
+ ['Privacy Policy', ShieldCheck], ['Terms and Conditions', FileText],
+ ['Shipping and delivery', Truck], ['Returns and refunds', PackageCheck],
+ ['Seller agreement', Store], ['Rider agreement', Bike], ['Contact support', Headset]
+];
+export default function SupportCenter({page,role='customer',onBack,onNavigate,onOpen}) {
+ const [query,Q]=useState(''), [guideQuery,G]=useState(''), [fil,F]=useState(false);
+ const index=page==='Information';
+ const heading=useRef(null);
+ useEffect(()=>{window.scrollTo(0,0);heading.current?.focus();},[page]);
+ const visible=topics.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase()));
+ const topicList=(items)=>items.map(([name,Icon])=><button type="button" key={name} className={'mh-info-topic '+(page===name?'active':'')} aria-current={page===name?'page':undefined} onClick={()=>onOpen(name)}><Icon size={20}/><span>{name}</span><ChevronRight size={16}/></button>);
+ const matching=(guides[role]||guides.customer).filter(g=>g.join(' ').toLowerCase().includes(guideQuery.toLowerCase()));
+ return <section className="mh-support mh-info-center" aria-labelledby="mh-support-title">
+  <div className="mh-info-header"><button type="button" className="secondary" onClick={()=>index?onBack():onOpen('Information')}><ArrowLeft size={19}/> {index?'Back to marketplace':'All topics'}</button><strong>Help &amp; Information</strong></div>
+  <div className={'mh-info-layout '+(index?'is-index':'is-detail')}>
+   <nav className="mh-info-nav" aria-label="Information topics">
+    <h2>Explore information</h2><label className="mh-info-search"><Search size={18}/><input aria-label="Search information topics" placeholder="Search topics..." value={query} onChange={e=>Q(e.target.value)}/></label>
+    {topicList(visible)}{!visible.length&&<p>No matching topics. Try another search.</p>}
+   </nav>
+   <article className="mh-info-article">
+    <h1 id="mh-support-title" ref={heading} tabIndex={-1}>{index?'How can we help you?':page}</h1>
+    {index?<p>Choose a topic to learn about MarketHub, your account, orders and policies.</p>:page==='Help Center'?<><p>Find the next step for your account.</p><label className="mh-info-search"><Search size={18}/><input aria-label="Search guides" placeholder="Search guides..." value={guideQuery} onChange={e=>G(e.target.value)}/></label><button type="button" className="secondary" onClick={()=>F(!fil)}>{fil?'English':'Filipino'}</button>{matching.map(g=><details key={g[0]}><summary><BookOpen size={19}/><span>{g[0]}</span><ChevronRight size={17} className="mh-guide-arrow"/></summary><p>{g[fil?2:1]}</p>{onNavigate&&<button type="button" onClick={()=>onNavigate(g[3])}>Go to {g[3]==='Messages'?'Chat':g[3]}</button>}</details>)}{!matching.length&&<p>No matching guides.</p>}</>:<div className="mh-policy-content"><p>{policies[page]||'Select a topic to continue.'}</p></div>}
+    {!index&&<div className="mh-info-related"><h2>Other information</h2>{topicList(topics.filter(([name])=>name!==page))}</div>}
+   </article>
+  </div>
+ </section>;
+}
