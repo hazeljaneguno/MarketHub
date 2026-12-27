@@ -618,3 +618,60 @@
     }
 
 }
+
+
+/* INFORMATION OPTIONS - VERTICAL LAYOUT */
+
+.mh-support .mh-info-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    position: static !important;
+
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    overflow: visible !important;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+}
+
+.mh-support .mh-info-topic {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 52px;
+
+    flex-shrink: 0;
+    gap: 12px;
+
+    text-align: left;
+}
+
+.mh-info-topic > span {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
+.mh-info-topic > svg {
+    flex-shrink: 0;
+}
+
+.mh-info-topic > svg:last-child {
+    margin-left: auto;
+}

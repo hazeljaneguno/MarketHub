@@ -168,10 +168,11 @@ export default function SupportCenter({
 
                     {/* INFORMATION OPTIONS */}
 
-                    <nav
-                        className="mh-info-nav"
-                        aria-label="Information topics"
-                    >
+                    <div
+    className="mh-info-nav"
+    role="navigation"
+    aria-label="Information topics"
+>
 
                         <h2>Explore information</h2>
 
@@ -203,7 +204,7 @@ export default function SupportCenter({
 
                         )}
 
-                    </nav>
+                    </div>
 
                 </div>
 
