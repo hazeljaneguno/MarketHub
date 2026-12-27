@@ -1,14 +1,22 @@
 import {Router} from 'express';
 import mongoose from 'mongoose';
-import {User,Notice} from '../models/index.js';
+import {User,Notice,Product} from '../models/index.js';
 import {auth,role} from '../middleware/auth.js';
 const r=Router(), wrap=f=>(q,s,n)=>Promise.resolve(f(q,s,n)).catch(n);
 const bad=m=>{throw Object.assign(Error(m),{status:400})};
 const Settings=mongoose.model('MarketplaceSettings',new mongoose.Schema({key:{type:String,unique:true},name:String,description:String,season:String,banners:Boolean},{timestamps:true}));
-const Campaign=mongoose.model('Campaign',new mongoose.Schema({title:String,text:String,audience:String,category:String,image:String,banner:Boolean,status:String,publishedAt:Date,expiresAt:Date,recipientCount:Number},{timestamps:true}));
+const Campaign=mongoose.model('Campaign',new mongoose.Schema({title:String,text:String,audience:String,category:String,image:String,banner:Boolean,status:String,publishedAt:Date,expiresAt:Date,recipientCount:Number,productId:mongoose.Schema.Types.ObjectId,publisher:String},{timestamps:true}));
 const defaults={name:'MarketHub',description:'Your everyday marketplace',season:'auto',banners:true};
 r.get('/store-config',wrap(async(q,s)=>{const settings=await Settings.findOne({key:'main'}).select('-_id name description season banners').lean();const banners=await Campaign.find({status:'published',audience:'all',banner:true,$or:[{expiresAt:null},{expiresAt:{$gt:new Date()}}]}).select('title text image').sort('-publishedAt').limit(5).lean();s.json({settings:{...defaults,...settings},banners})}));
-r.get('/announcements/:id',auth,wrap(async(q,s)=>{const uid=q.user.id||q.user._id;const notice=await Notice.findOne({user:uid,campaignId:q.params.id,type:'announcement'});if(!notice)return s.status(404).json({error:'Announcement not found'});const c=await Campaign.findById(q.params.id).select('title text category image publishedAt');if(!c)return s.status(404).json({error:'Announcement not found'});s.json(c)}));
+r.get('/announcements/:id',auth,wrap(async(q,s)=>{const uid=q.user.id||q.user._id;const notice=await Notice.findOne({user:uid,campaignId:q.params.id,type:'announcement'});if(!notice)return s.status(404).json({error:'Announcement not found'});const c=await Campaign.findById(q.params.id).select('title text category image publishedAt productId publisher');if(!c)return s.status(404).json({error:'Announcement not found'});s.json(c)}));
+r.post('/product-announcements',auth,role('seller','admin'),wrap(async(q,s)=>{
+ const {productId,title,text,category}=q.body;
+ if(!mongoose.isValidObjectId(productId)||typeof title!=='string'||!title.trim()||title.length>120||typeof text!=='string'||!text.trim()||text.length>1000||!['New arrival','Back in stock','Price drop','Product update','Special offer','Product advisory'].includes(category))bad('Invalid product announcement');
+ const product=await Product.findOne({_id:productId,active:true,...(q.user.role==='seller'?{seller:q.user.id}:{})});if(!product)bad('Active product not found');
+ const seller=await User.findOne({_id:product.seller,approved:true,role:'seller'});if(!seller)bad('Seller unavailable');
+ const c=await Campaign.create({title:title.trim(),text:text.trim(),category,productId:product.id,publisher:seller.shopName||seller.name,image:product.image,audience:'customer',banner:false,status:'publishing'});
+ try{const users=await User.find({role:'customer',approved:true}).select('_id');if(users.length)await Notice.insertMany(users.map(u=>({user:u.id,type:'announcement',campaignId:c.id,productId:product.id,text:c.title+': '+c.text})));c.status='published';c.publishedAt=new Date();c.recipientCount=users.length;await c.save();for(const u of users)q.app.get('io')?.to(u.id).emit('update');s.json(c)}catch(e){await Campaign.updateOne({_id:c.id},{$set:{status:'failed'}});throw e}
+}));
 r.use(['/admin/config','/admin/diagnostics','/admin/campaigns'],auth,role('admin'));
 r.get('/admin/config',wrap(async(q,s)=>s.json({...defaults,...await Settings.findOne({key:'main'}).lean()})));
 r.put('/admin/config',wrap(async(q,s)=>{const {name,description,season,banners}=q.body;if(typeof name!=='string'||!name.trim()||name.length>80||typeof description!=='string'||description.length>300||!['auto','newyear','valentine','summer','school','everyday','christmas'].includes(season)||typeof banners!=='boolean')bad('Invalid settings');s.json(await Settings.findOneAndUpdate({key:'main'},{$set:{name:name.trim(),description,season,banners}},{upsert:true,new:true}))}));

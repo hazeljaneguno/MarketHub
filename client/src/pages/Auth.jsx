@@ -3,7 +3,7 @@ import {Eye,EyeOff,ShoppingBag,Mail,LockKeyhole,UserRound,ShieldCheck,Truck,Mess
 import {api} from '../services/api';
 import GoogleSignIn from './GoogleSignIn';
 import './auth.css';
-export default function Auth({onLogin}){
+export default function Auth({onLogin,initialEmail=''}){
  const [register,R]=useState(false),[error,E]=useState(''),[visible,V]=useState(false),[busy,B]=useState(false);const lock=useRef(false);
  const clientId=import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
  async function submit(path,body){if(lock.current)return;lock.current=true;B(true);E('');try{onLogin(await api(path,'POST',body))}catch(e){E(e.message||'Unable to sign in. Please try again.')}finally{lock.current=false;B(false)}}
@@ -11,7 +11,7 @@ export default function Auth({onLogin}){
  <div className="auth-mobile-brand"><ShoppingBag/> MarketHub</div><h1>{register?'Create your account':'Welcome back'}</h1><p className="auth-intro">{register?'Join MarketHub and get started.':'Sign in to continue to MarketHub.'}</p>
  {<><div className="auth-google" aria-disabled={busy}><GoogleSignIn clientId={clientId} onSuccess={credential=>submit('/auth/google',{credential})} onError={e=>E(e.message)}/></div><small className="google-caption">Google sign-in is available for customer accounts.</small><div className="auth-divider">or continue with email</div></>}
  {register&&<><label htmlFor="auth-name">Full name</label><div className="auth-field"><UserRound size={19}/><input id="auth-name" name="name" placeholder="Enter your full name" autoComplete="name" required disabled={busy}/></div><label htmlFor="auth-role">Account type</label><select id="auth-role" name="role" disabled={busy}><option value="customer">Customer - shop and order</option><option value="seller">Seller - sell products</option><option value="rider">Rider - deliver orders</option></select></>}
- <label htmlFor="auth-email">Email address</label><div className="auth-field"><Mail size={19}/><input id="auth-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required disabled={busy}/></div>
+ <label htmlFor="auth-email">Email address</label><div className="auth-field"><Mail size={19}/><input id="auth-email" name="email" defaultValue={initialEmail} type="email" placeholder="you@example.com" autoComplete="email" required disabled={busy}/></div>
  <label htmlFor="auth-pass">Password</label><div className="auth-field auth-password"><LockKeyhole size={19}/><input id="auth-pass" name="password" type={visible?'text':'password'} placeholder="Enter your password" autoComplete={register?'new-password':'current-password'} minLength={register?8:undefined} required disabled={busy}/><button type="button" className="auth-eye" aria-label={visible?'Hide password':'Show password'} aria-pressed={visible} onClick={()=>V(v=>!v)}>{visible?<EyeOff size={20}/>:<Eye size={20}/>}</button></div>{register&&<small className="auth-hint">Use at least 8 characters.</small>}
  {error&&<p className="auth-error" role="alert">{error}</p>}<button className="auth-submit" disabled={busy}>{busy?'Please wait...':register?'Create account':'Sign in'}</button><div className="auth-switch">{register?'Already have an account?':'New to MarketHub?'} <button type="button" disabled={busy} onClick={()=>{R(!register);V(false);E('')}}>{register?'Sign in':'Create an account'}</button></div></form></section>
 }

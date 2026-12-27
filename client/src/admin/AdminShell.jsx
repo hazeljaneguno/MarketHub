@@ -1,6 +1,6 @@
-import { RefreshCw } from 'lucide-react';
+import AccountMenu from '../account/AccountMenu';
 import React, { useEffect, useState } from 'react';
-import { LayoutDashboard, ShoppingCart, Package, LayoutGrid, Store, Users, UserRound, Bike, Wallet, Bell, MessageCircle, Settings, ChartColumn, Menu, X, LogOut, ShoppingBag, PanelLeftClose, PanelLeftOpen, Megaphone } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Package, LayoutGrid, Store, Users, UserRound, Bike, Wallet, Bell, MessageCircle, Settings, ChartColumn, Menu, X, LogOut, ShoppingBag, PanelLeftClose, PanelLeftOpen, Megaphone, RefreshCw } from 'lucide-react';
 import './admin.css';
 import './admin-sidebar.css';
 const links = [
@@ -22,7 +22,7 @@ const links = [
 /* ========================================
    ADMIN RESPONSIVE LAYOUT
 ======================================== */
-export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile, onRefresh }) {
+export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile, onRefresh, onSwitch }) {
     const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches);
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(() => localStorage.getItem('mh-admin-collapsed') === 'true');
@@ -203,21 +203,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                     </div>
 
 
-                    <div className="admin-top-right"><button
-    type="button"
-    className="admin-refresh"
-    title="Refresh"
-    aria-label="Refresh"
-    onClick={() => {
-        if (typeof onRefresh === 'function') {
-            onRefresh();
-        } else {
-            window.location.reload();
-        }
-    }}
->
-    <RefreshCw size={20} />
-</button>
+                    <div className="admin-top-right"><button type="button" onClick={onRefresh} aria-label="Refresh data" title="Refresh data"><RefreshCw size={20}/></button>
 
                         <button type="button" className="admin-notification-button" aria-label={`Notifications, ${unread} unread`} onClick={() => navigate('Notifications')}>
 
@@ -230,11 +216,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                         </button>
 
 
-                        <button type="button" className="admin-avatar" aria-label="Open my profile" onClick={() => navigate('Profile')}>
-
-                            {user.avatar ? (<img src={user.avatar} alt=""/>) : (user.name?.[0]?.toUpperCase() || 'A')}
-
-                        </button>
+                        <AccountMenu user={user} onProfile={()=>navigate('Profile')} onSwitch={onSwitch} onLogout={logout}/>
 
 
                         <button type="button" className="admin-account-name" onClick={() => navigate('Profile')}>
