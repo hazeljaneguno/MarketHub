@@ -21,7 +21,7 @@ const links = [
 /* ========================================
    ADMIN RESPONSIVE LAYOUT
 ======================================== */
-export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile }) {
+export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile, onRefresh }) {
     const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches);
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(() => localStorage.getItem('mh-admin-collapsed') === 'true');
@@ -202,7 +202,21 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                     </div>
 
 
-                    <div className="admin-top-right"><button type="button" onClick={onRefresh} aria-label="Refresh data" title="Refresh data">Refresh</button>
+                    <div className="admin-top-right"><button
+    type="button"
+    className="admin-refresh"
+    title="Refresh"
+    aria-label="Refresh"
+    onClick={() => {
+        if (typeof onRefresh === 'function') {
+            onRefresh();
+        } else {
+            window.location.reload();
+        }
+    }}
+>
+    <RefreshCw size={20} />
+</button>
 
                         <button type="button" className="admin-notification-button" aria-label={`Notifications, ${unread} unread`} onClick={() => navigate('Notifications')}>
 
