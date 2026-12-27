@@ -12,7 +12,7 @@ const links = [
     ['Customers', Users],
     ['Riders', Bike],
     ['Payments', Wallet],
-    ['Messages', MessageCircle],
+    ['Chat', MessageCircle],
     ['Notifications', Bell],
     ['Announcements', Megaphone],
     ['Reports', ChartColumn],
@@ -196,7 +196,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
 
                     <div className="admin-top-title">
 
-                        <strong>{tab==='Messages'?'Chat':tab}</strong>
+                        <strong>{tab==='Chat'?'Chat':tab}</strong>
 
                         <small>MarketHub Admin Center</small>
 
