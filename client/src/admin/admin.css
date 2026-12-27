@@ -798,3 +798,34 @@
     }
 
 }
+
+.admin-top-right .admin-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    padding: 0;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: none;
+    border-radius: 11px;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    transition: background .2s ease;
+}
+
+.admin-top-right .admin-refresh:hover {
+    background: #ffe0d2 !important;
+}
+
+.admin-refresh svg {
+    flex-shrink: 0;
+}
