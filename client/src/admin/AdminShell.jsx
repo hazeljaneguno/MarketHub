@@ -196,7 +196,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
 
                     <div className="admin-top-title">
 
-                        <strong>{tab==='Chat'?'Chat':tab}</strong>
+                        <strong>{tab==='Messenges'?'Chat':tab}</strong>
 
                         <small>MarketHub Admin Center</small>
 
