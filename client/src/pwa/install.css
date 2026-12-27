@@ -1,1 +1,253 @@
-.mh-install{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:1200;width:min(340px,calc(100vw - 32px));pointer-events:none;font-family:inherit}.mh-install-card,.mh-install-reopen{pointer-events:auto}.mh-install-card{position:relative;background:#fff;color:#202735;border:1px solid #e5e8ee;border-radius:18px;padding:16px;box-shadow:0 12px 40px #20273526;display:grid;gap:12px}.mh-install-heading{display:flex;align-items:center;gap:12px;padding-right:22px}.mh-install-heading img{width:48px;height:48px;border-radius:12px}.mh-install-heading strong,.mh-install-heading small{display:block}.mh-install-heading small{color:#657083;font-size:12px}.mh-install button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer}.mh-install .mh-install-close{position:absolute;right:6px;top:6px;background:transparent;color:#657083;min-height:30px;width:30px;padding:0}.mh-install .mh-install-primary,.mh-install .mh-install-reopen{background:#bd3614;color:#fff;border-radius:10px;padding:10px 14px}.mh-install .mh-install-reopen{margin-left:auto;box-shadow:0 4px 16px #20273526}.mh-install-help{font-size:12px;line-height:1.5;color:#465267}.mh-install button:focus-visible{outline:2px solid #bd3614;outline-offset:2px}@media(min-width:761px){.mh-install{bottom:20px}}
+/* ========================================
+   MARKETHUB ANDROID INSTALLATION
+======================================== */
+
+.mh-install {
+    position: relative;
+
+    width: calc(100% - 24px);
+    max-width: 420px;
+
+    margin: 16px auto;
+
+    box-sizing: border-box;
+}
+
+
+/* INSTALLATION CARD */
+
+.mh-install-card {
+    position: relative;
+
+    display: grid;
+    gap: 14px;
+
+    padding: 18px;
+
+    background: #ffffff;
+    color: #202735;
+
+    border: 1px solid #e5e8ee;
+    border-radius: 18px;
+
+    box-shadow: 0 6px 24px #2027350d;
+
+    animation: mh-install-enter .25s ease;
+}
+
+
+/* APPLICATION HEADING */
+
+.mh-install-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding-right: 24px;
+}
+
+.mh-install-heading img {
+    width: 52px;
+    height: 52px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+}
+
+.mh-install-heading > div {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mh-install-heading strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #202735;
+}
+
+.mh-install-heading small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #667085;
+}
+
+
+/* ANDROID INFORMATION */
+
+.mh-install-platform {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #15803d;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* PRIMARY INSTALL BUTTON */
+
+.mh-install .mh-install-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px;
+
+    background: #bd3614 !important;
+    color: #ffffff !important;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        transform .18s ease;
+}
+
+.mh-install .mh-install-primary:hover:not(:disabled) {
+    background: #a83213 !important;
+}
+
+.mh-install .mh-install-primary:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* CLOSE BUTTON */
+
+.mh-install .mh-install-close {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+
+    padding: 0;
+
+    background: transparent !important;
+    color: #667085 !important;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.mh-install .mh-install-close:hover {
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+}
+
+
+/* INSTALLATION INSTRUCTIONS */
+
+.mh-install-help {
+    display: grid;
+    gap: 8px;
+
+    padding: 12px;
+
+    background: #f8f9fb;
+    color: #596579;
+
+    border: 1px solid #e5e8ee;
+    border-radius: 12px;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mh-install-help strong {
+    color: #202735;
+}
+
+.mh-install-help ol {
+    margin: 0;
+    padding-left: 18px;
+}
+
+
+/* REOPEN INSTALLATION BUTTON */
+
+.mh-install .mh-install-reopen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    width: fit-content;
+    min-height: 40px;
+
+    margin: auto;
+    padding: 9px 16px;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: 1px solid #f4d5c7;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: none;
+}
+
+.mh-install .mh-install-reopen:hover {
+    background: #ffe0d2 !important;
+}
+
+
+/* ANIMATION */
+
+@keyframes mh-install-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mh-install-card {
+        animation: none;
+    }
+
+    .mh-install button {
+        transition: none;
+    }
+
+}
