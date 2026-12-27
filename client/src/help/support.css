@@ -1,157 +1,620 @@
-/* Shared full-page help and policy layout */
-.mh-support {
-    width: 100%; max-width: 960px; min-width: 0;
-    margin: 0 auto; padding: 28px 32px 48px;
-    display: flex; flex-direction: column; align-items: stretch;
-    justify-content: flex-start; gap: 16px;
-    background: transparent; border: 0; border-radius: 0;
-    box-shadow: none; color: #202735; box-sizing: border-box;
-}
-.mh-support h1 { margin: 0; font-size: 28px; line-height: 1.3; }
-.mh-support p { margin: 0; line-height: 1.8; overflow-wrap: anywhere; color: #475569; }
-.mh-support > button { align-self: flex-start; }
-.mh-support > label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.mh-support > label input { flex-basis: 100%; }
-.mh-support details { padding: 14px 0; border: 0; border-bottom: 1px solid #e5e8ee; border-radius: 0; background: transparent; box-shadow: none; }
-.mh-support summary { display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; list-style: none; }
-.mh-support summary::-webkit-details-marker { display: none; }
-.mh-support summary > svg:first-child { color: #bd3614; flex-shrink: 0; }
-.mh-support summary > span { flex: 1; }
-.mh-support details[open] .mh-guide-arrow { transform: rotate(90deg); }
-.mh-support details p { margin: 12px 0; }
-.mh-policy-content { max-width: 78ch; width: 100%; }
-.mh-support-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px}.mh-support-links button{background:transparent!important;color:#9c3218!important;border:0;box-shadow:none;font-size:13px;padding:8px}.mh-support input{width:100%;box-sizing:border-box}.mh-announcement-image{width:100%;max-height:420px;object-fit:contain;border-radius:12px}
-.mh-support > .mh-support-links { justify-content: flex-start; padding: 12px 0; border-top: 1px solid #e5e8ee; }
-@media (max-width: 760px) {
-    .mh-support { padding: 16px 14px 32px; gap: 12px; }
-    .mh-support h1 { font-size: 24px; }
-}
-/* Shared information navigation, independent of storefront cards. */
-.mh-info-center{max-width:1120px;min-height:100dvh;gap:24px}
-.mh-info-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #e5e8ee;padding-bottom:14px}
-.mh-info-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
-.mh-info-nav{min-width:0;border-right:1px solid #e5e8ee;padding-right:18px}
-.mh-info-nav h2,.mh-info-related h2{font-size:16px;margin:0 0 12px}
-.mh-info-center .mh-info-topic{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;text-align:left;background:transparent!important;color:#334155!important;border:0;border-bottom:1px solid #e5e8ee;border-radius:0;box-shadow:none;padding:14px 8px;min-height:48px;font:inherit}
-.mh-info-topic span{flex:1;min-width:0}.mh-info-topic svg{flex:none;color:#bd3614}
-.mh-info-center .mh-info-topic:hover,.mh-info-center .mh-info-topic.active{background:#fff1eb!important;color:#9c3218!important}
-.mh-info-search{display:flex;align-items:center;gap:8px;margin:12px 0;color:#64748b}.mh-info-search input{flex:1;min-width:0}
-.mh-info-article{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:16px}.mh-info-article>button{align-self:flex-start}.mh-info-article h1:focus{outline:none}.mh-info-related{display:none}
-@media(max-width:760px){.mh-info-layout{display:flex;flex-direction:column;gap:16px}.mh-info-nav,.mh-info-article{width:100%;border:0;padding:0}.mh-info-layout.is-index .mh-info-article{order:-1}.mh-info-layout.is-detail .mh-info-nav{display:none}.mh-info-related{display:block;margin-top:24px;border-top:1px solid #e5e8ee;padding-top:16px}.mh-info-header{gap:10px}.mh-info-header strong{font-size:14px}}
 /* ========================================
-   MOBILE INFORMATION CENTER
+   1. GLOBAL INFORMATION PAGE
+======================================== */
+
+.mh-support {
+    --info-accent: #bd3614;
+    --info-light: #fff1eb;
+    --info-text: #202735;
+    --info-muted: #64748b;
+    --info-border: #e5e8ee;
+
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 20px;
+
+    background: transparent;
+    color: var(--info-text);
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.mh-support *,
+.mh-support *::before,
+.mh-support *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   2. PAGE HEADER
+======================================== */
+
+.mh-info-header {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 14px;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--info-border);
+}
+
+.mh-info-header strong {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+
+/* BACK BUTTON */
+
+.mh-info-header .mh-info-back {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    flex: 0 0 40px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent !important;
+    color: var(--info-text) !important;
+
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.mh-info-header .mh-info-back:hover {
+    background: var(--info-light) !important;
+    color: var(--info-accent) !important;
+}
+
+
+/* ========================================
+   3. INFORMATION INDEX
+======================================== */
+
+.mh-info-index {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 20px;
+}
+
+.mh-info-intro {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+}
+
+
+/* ========================================
+   4. TYPOGRAPHY
+======================================== */
+
+.mh-support h1 {
+    margin: 0;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+}
+
+.mh-support h2 {
+    margin: 0 0 10px;
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mh-support p {
+    margin: 0;
+
+    color: #475569;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.mh-support button,
+.mh-support input,
+.mh-support textarea {
+    font-family: inherit;
+}
+
+
+/* ACCESSIBLE TITLE WITHOUT DUPLICATION */
+
+.mh-info-accessible-title {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   5. SEARCH FIELD
+======================================== */
+
+.mh-info-search {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+    padding: 0 14px;
+
+    background: #f5f6f8;
+    color: var(--info-muted);
+
+    border: 1px solid var(--info-border);
+    border-radius: 12px;
+}
+
+.mh-info-search > svg {
+    flex-shrink: 0;
+}
+
+.mh-info-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent !important;
+
+    color: var(--info-text);
+
+    border: none !important;
+    outline: none;
+    box-shadow: none !important;
+
+    font-size: 14px;
+}
+
+.mh-info-search:focus-within {
+    border-color: var(--info-accent);
+    box-shadow: 0 0 0 3px #bd361410;
+}
+
+
+/* ========================================
+   6. INFORMATION NAVIGATION
+======================================== */
+
+.mh-info-nav {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+}
+
+
+/* INFORMATION OPTION */
+
+.mh-info-center .mh-info-topic {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+
+    gap: 14px;
+
+    padding: 14px 8px;
+    margin: 0;
+
+    background: transparent !important;
+    color: var(--info-text) !important;
+
+    border: none;
+    border-bottom: 1px solid var(--info-border);
+    border-radius: 0;
+
+    box-shadow: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+    white-space: normal;
+
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+.mh-info-topic span {
+    flex: 1;
+    min-width: 0;
+
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.mh-info-topic svg {
+    flex-shrink: 0;
+    color: var(--info-accent);
+}
+
+.mh-info-topic svg:last-child {
+    margin-left: auto;
+    color: #94a3b8;
+}
+
+.mh-info-center .mh-info-topic:hover {
+    background: var(--info-light) !important;
+}
+
+.mh-info-topic:focus-visible {
+    outline: 2px solid var(--info-accent);
+    outline-offset: -2px;
+}
+
+
+/* ========================================
+   7. DEDICATED INFORMATION ARTICLE
+======================================== */
+
+.mh-info-article {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.mh-policy-content {
+    width: 100%;
+    max-width: 78ch;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+}
+
+.mh-policy-content p {
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+}
+
+
+/* ========================================
+   8. LANGUAGE SELECTOR
+======================================== */
+
+.mh-info-language {
+    display: flex;
+    align-items: center;
+
+    width: fit-content;
+
+    gap: 4px;
+    padding: 4px;
+
+    background: #f1f3f5;
+    border-radius: 10px;
+}
+
+.mh-info-language button {
+    padding: 10px 18px;
+
+    background: transparent !important;
+    color: var(--info-muted) !important;
+
+    border: none;
+    border-radius: 7px;
+    box-shadow: none;
+
+    font-size: 13px;
+}
+
+.mh-info-language button.active {
+    background: #ffffff !important;
+    color: var(--info-accent) !important;
+
+    font-weight: 600;
+
+    box-shadow: 0 1px 4px #00000010;
+}
+
+
+/* ========================================
+   9. HELP GUIDE ACCORDIONS
+======================================== */
+
+.mh-support details {
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 0;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid var(--info-border);
+    border-radius: 0;
+
+    box-shadow: none;
+}
+
+.mh-support summary {
+    display: flex;
+    align-items: center;
+
+    min-height: 32px;
+
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.mh-support summary::-webkit-details-marker {
+    display: none;
+}
+
+.mh-support summary > svg:first-child {
+    color: var(--info-accent);
+    flex-shrink: 0;
+}
+
+.mh-support summary > span {
+    flex: 1;
+    min-width: 0;
+
+    line-height: 1.5;
+}
+
+.mh-guide-arrow {
+    flex-shrink: 0;
+
+    transition: transform .2s ease;
+}
+
+.mh-support details[open] .mh-guide-arrow {
+    transform: rotate(90deg);
+}
+
+.mh-support details p {
+    margin: 14px 0;
+}
+
+
+/* ========================================
+   10. EMPTY SEARCH RESULTS
+======================================== */
+
+.mh-info-empty {
+    padding: 20px 0;
+
+    color: var(--info-muted);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================
+   11. FOOTER LINKS
+======================================== */
+
+.mh-support-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 16px;
+}
+
+.mh-support-links button {
+    background: transparent !important;
+    color: #9c3218 !important;
+
+    border: none;
+    box-shadow: none;
+
+    font-size: 13px;
+    padding: 8px;
+}
+
+
+/* ========================================
+   12. ANNOUNCEMENT IMAGE
+======================================== */
+
+.mh-announcement-image {
+    display: block;
+
+    width: 100%;
+    max-height: 420px;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   13. MOBILE RESPONSIVE
 ======================================== */
 
 @media (max-width: 760px) {
 
-    .mh-support-page {
-        display: flex;
-        flex-direction: column;
-
+    .mh-support {
         width: 100%;
         max-width: 100%;
-        min-width: 0;
 
-        padding: 14px;
+        padding: 12px 16px 32px;
         margin: 0;
 
-        gap: 14px;
-
-        box-sizing: border-box;
+        gap: 18px;
     }
 
-    .mh-support-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-
-        width: 100%;
-        min-width: 0;
-
-        gap: 12px;
+    .mh-info-header {
+        gap: 10px;
+        padding-bottom: 12px;
     }
 
-    .mh-support-page h1 {
-        font-size: 22px;
-        font-weight: 700;
-
-        line-height: 1.35;
-        letter-spacing: -0.5px;
-
-        margin: 0 0 6px;
-    }
-
-    .mh-support-page h2 {
-        font-size: 17px;
-        font-weight: 600;
-
-        line-height: 1.4;
-    }
-
-    .mh-support-page p {
-        font-size: 14px;
-        line-height: 1.6;
-
-        margin: 0;
-    }
-
-    .mh-support-page input {
-        width: 100%;
-        min-width: 0;
-
+    .mh-info-header strong {
         font-size: 16px;
-
-        box-sizing: border-box;
     }
 
-    .mh-support-navigation {
-        width: 100%;
-        min-width: 0;
-
-        padding: 0;
-        margin: 0;
-
-        border: none;
-        box-shadow: none;
+    .mh-support h1 {
+        font-size: 22px;
     }
 
-    .mh-support-navigation button {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
+    .mh-support h2 {
+        font-size: 16px;
+    }
 
-        width: 100%;
-        min-height: 48px;
+    .mh-info-index {
+        gap: 16px;
+    }
 
+    .mh-info-search input {
+        font-size: 16px;
+    }
+
+    .mh-info-center .mh-info-topic {
+        min-height: 54px;
+
+        padding: 12px 4px;
         gap: 12px;
-        padding: 12px 0;
-
-        background: transparent;
-        color: #202735;
-
-        border: none;
-        border-bottom: 1px solid #e5e8ee;
-
-        border-radius: 0;
-        box-shadow: none;
-
-        text-align: left;
-        white-space: normal;
     }
 
-    .mh-support-navigation button svg {
-        flex-shrink: 0;
-    }
-
-    .mh-support-navigation button span {
-        flex: 1;
-        min-width: 0;
-
+    .mh-policy-content p {
         font-size: 14px;
-        overflow-wrap: break-word;
+        line-height: 1.8;
     }
 
-    .mh-support-navigation button svg:last-child {
-        margin-left: auto;
+}
+
+
+/* ========================================
+   14. SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .mh-support {
+        padding: 12px 12px 24px;
+    }
+
+    .mh-info-header strong {
+        font-size: 14px;
+    }
+
+    .mh-support h1 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ========================================
+   15. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mh-info-topic,
+    .mh-guide-arrow {
+        transition: none;
     }
 
 }
