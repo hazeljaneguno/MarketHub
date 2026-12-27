@@ -243,7 +243,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
 
                             <strong>{user.name}</strong>
 
-                            <small>Administrator</small>
+
 
                         </button>
 
