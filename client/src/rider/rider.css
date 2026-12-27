@@ -79,10 +79,11 @@
     width: 100%;
     max-width: 1050px;
 
-    margin: auto;
+    margin: 0 auto;
     padding: 22px 16px;
 
     display: grid;
+    align-content: start;
     gap: 16px;
 }
 
@@ -594,7 +595,7 @@
     background: #ffffff !important;
     color: var(--rider-primary) !important;
 
-    font-family: Arial, sans-serif;
+    font-family: var(--mh-font, system-ui, sans-serif);
     font-size: 24px !important;
     font-weight: 500;
 

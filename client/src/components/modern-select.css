@@ -384,3 +384,11 @@
     }
 
 }
+/* Shared form controls */
+.mh-form-select { min-width: 0; width: 100%; max-width: 100%; }
+.modern-select-menu { overscroll-behavior: contain; max-height: min(260px, 45dvh); }
+.modern-select-option { white-space: normal; }
+@media(max-width:760px) {
+  .mh-form-select { flex: 1 1 100%; }
+  .modern-select .modern-select-trigger { min-height: 46px; }
+}

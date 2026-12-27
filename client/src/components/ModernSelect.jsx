@@ -233,6 +233,7 @@ export default function ModernSelect({
                                 key={option.value}
                                 type="button"
                                 role="option"
+                                tabIndex={-1}
                                 aria-selected={active}
                                 disabled={option.disabled}
                                 className={
