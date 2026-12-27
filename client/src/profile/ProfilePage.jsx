@@ -1,3 +1,4 @@
+import AddressBook from '../addresses/AddressBook';
 import React from 'react';
 
 import {
@@ -211,6 +212,8 @@ export default function ProfilePage({
 
             </div>
 
+
+            {role === 'customer' && <div className="mh-profile-card"><AddressBook key={user.id}/></div>}
 
             {/* ========================================
                 PURCHASES AND ORDERS

@@ -1,3 +1,4 @@
+import addresses from './routes/addresses.js';
 import uploads from './services/uploads.js';
 import 'dotenv/config';
 
@@ -11,7 +12,7 @@ import { Server } from 'socket.io';
 import rateLimit from 'express-rate-limit';
 
 import api from './routes/api.js';
-import control from './routes/control.js';
+import control, {publishSeasonal} from './routes/control.js';
 import messenger from './messenger/routes.js';
 import { attachMessenger } from './messenger/socket.js';
 import { User } from './models/index.js';
@@ -205,6 +206,7 @@ app.get('/health', (req, res) => {
 app.use('/api/messenger', express.json({limit:'2mb'}), messenger);
 app.use('/api/uploads', uploads);
 app.use('/api', control);
+app.use('/api', addresses);
 app.use('/api', api);
 
 
@@ -375,6 +377,10 @@ async function startServer() {
         await connectDatabase();
 
         await initializeAdmin();
+        let seasonalBusy=false;
+        const seasonalTick=async()=>{if(seasonalBusy)return;seasonalBusy=true;try{await publishSeasonal(io)}catch(e){console.error("Seasonal greeting:",e.message)}finally{seasonalBusy=false}};
+        void seasonalTick();
+        setInterval(seasonalTick,15000).unref();
 
         server.listen(PORT, () => {
 

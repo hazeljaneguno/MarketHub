@@ -1,0 +1,4 @@
+# Professional interface update
+Based on the uploaded Top-Aligned Pages ZIP. Chat uses compact shopping-oriented styling, mobile visual viewport sizing, unread filtering and a collapsible attachment toolbar. Profile opens directly from the header avatar; the arrow opens account options. Main-page footers only, with compact legal links at sign-in and cart. New automatic order chat notifications include sender and message IDs. Existing order status notices remain separate. Older notices are not migrated. Existing product sharing still uses references; no new product card endpoint or quick replies were added.
+
+Validation: JSX/JS syntax parsing and server route syntax check. npm ci offline failed because Inter was not cached; production build and device tests remain required. Deploy both frontend and backend. Preserve local environment files; no database migration or deletion required.

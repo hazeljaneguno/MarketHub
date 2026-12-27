@@ -17,12 +17,12 @@ const links = [
     ['Announcements', Megaphone],
     ['Reports', ChartColumn],
     ['Settings', Settings],
-    ['Profile', UserRound]
+
 ];
 /* ========================================
    ADMIN RESPONSIVE LAYOUT
 ======================================== */
-export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile, onRefresh, onSwitch }) {
+export function AdminShell({ tab, onTab, user, logout, notices = [], children, onProfile, onRefresh, onSwitch, onHelp }) {
     const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches);
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(() => localStorage.getItem('mh-admin-collapsed') === 'true');
@@ -196,7 +196,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
 
                     <div className="admin-top-title">
 
-                        <strong>{tab}</strong>
+                        <strong>{tab==='Messages'?'Chat':tab}</strong>
 
                         <small>MarketHub Admin Center</small>
 
@@ -216,7 +216,7 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                         </button>
 
 
-                        <AccountMenu user={user} onProfile={()=>navigate('Profile')} onSwitch={onSwitch} onLogout={logout}/>
+                        <AccountMenu user={user} onProfile={()=>navigate('Profile')} onSwitch={onSwitch} onHelp={onHelp} onLogout={logout}/>
 
 
                         <button type="button" className="admin-account-name" onClick={() => navigate('Profile')}>

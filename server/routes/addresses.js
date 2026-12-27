@@ -1,0 +1,20 @@
+import {Router} from 'express';
+import {User,Order} from '../models/index.js';
+import {auth,role} from '../middleware/auth.js';
+const r=Router();
+const wrap=f=>(q,s,n)=>Promise.resolve(f(q,s,n)).catch(n);
+const clean=(b)=>{
+ const address=typeof b.address==='string'?b.address.trim():'';
+ const phone=typeof b.phone==='string'?b.phone.trim():'';
+ const label=typeof b.label==='string'?b.label.trim():'Home';
+ const destination=b.destination;
+ if(!address||address.length>500||!phone||phone.length>40||!label||label.length>40|| (destination!=null&&(!Number.isFinite(destination.lat)||!Number.isFinite(destination.lng)||Math.abs(destination.lat)>90||Math.abs(destination.lng)>180))) throw Object.assign(new Error('Enter a valid address, phone and map pin.'),{status:400});
+ return {address,phone,label,destination:destination?{lat:destination.lat,lng:destination.lng}:null};
+};
+const customer=[auth,role('customer')];
+r.get('/addresses',...customer,wrap(async(q,s)=>s.json(q.user.savedAddresses||[])));
+r.post('/addresses',...customer,wrap(async(q,s)=>{const a=clean(q.body);const u=await User.findOneAndUpdate({_id:q.user.id,'savedAddresses.9':{$exists:false}},{$push:{savedAddresses:{$each:[a],$position:0}}},{new:true});if(!u)return s.status(400).json({error:'Maximum 10 saved addresses'});s.json(u.savedAddresses)}));
+r.put('/addresses/:id',...customer,wrap(async(q,s)=>{const a=clean(q.body);const u=await User.findOneAndUpdate({_id:q.user.id,'savedAddresses._id':q.params.id},{$set:{'savedAddresses.$.address':a.address,'savedAddresses.$.phone':a.phone,'savedAddresses.$.label':a.label,'savedAddresses.$.destination':a.destination}},{new:true});if(!u)return s.status(404).json({error:'Address not found'});s.json(u.savedAddresses)}));
+r.delete('/addresses/:id',...customer,wrap(async(q,s)=>{const u=await User.findByIdAndUpdate(q.user.id,{$pull:{savedAddresses:{_id:q.params.id}}},{new:true});s.json(u.savedAddresses)}));
+r.patch('/orders/:id/destination',...customer,wrap(async(q,s)=>{const a=clean({...q.body,label:'Order'});const o=await Order.findOneAndUpdate({_id:q.params.id,customer:q.user.id,status:{$in:['Pending','Confirmed','Preparing']}},{$set:{address:a.address,phone:a.phone,destination:a.destination}},{new:true});if(!o)return s.status(409).json({error:'Location cannot be changed at this delivery stage.'});for(const id of [o.customer,o.seller,o.rider].filter(Boolean))q.app.get('io')?.to(String(id)).emit('update');s.json(o)}));
+export default r;
