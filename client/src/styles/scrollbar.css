@@ -164,3 +164,119 @@ html {
     }
 
 }
+
+/* ========================================
+   MARKETHUB GLOBAL SCROLLBAR
+======================================== */
+
+:root {
+    --scrollbar-size: 5px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: #dfc8be;
+    --scrollbar-hover: #c7785c;
+    --scrollbar-active: #bd3614;
+}
+
+
+/* ========================================
+   CHROME, EDGE AND SAFARI
+======================================== */
+
+*::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+    background: var(--scrollbar-active);
+}
+
+
+/* REMOVE DEFAULT SCROLLBAR ARROWS */
+
+*::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+
+/* ========================================
+   FIREFOX
+======================================== */
+
+@supports not selector(::-webkit-scrollbar) {
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color:
+            var(--scrollbar-thumb)
+            var(--scrollbar-track);
+    }
+
+}
+
+
+/* ========================================
+   ADMIN SIDEBAR SCROLLBAR
+======================================== */
+
+.admin-shell .admin-sidebar .admin-links {
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+}
+
+.admin-sidebar .admin-links::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-sidebar .admin-links::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+}
+
+.admin-sidebar .admin-links:hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+}
+
+.admin-sidebar .admin-links::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-active);
+}
+
+
+/* ========================================
+   MOBILE SCROLLBAR
+======================================== */
+
+@media (max-width: 760px) {
+
+    :root {
+        --scrollbar-size: 3px;
+    }
+
+    .admin-sidebar .admin-links::-webkit-scrollbar {
+        width: 3px;
+    }
+
+}

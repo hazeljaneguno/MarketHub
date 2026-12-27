@@ -22,7 +22,7 @@ export default function ProfilePage({
     onBack,
     onOrders,
     onLogout,
-    onAvatar
+    onAvatar, onHelp
 }) {
 
     if (!user) return null;
@@ -281,7 +281,7 @@ export default function ProfilePage({
 
             </button>
 
-        </section>
+        <button type="button" className="mh-profile-action" onClick={onHelp}>Help Center</button></section>
 
     );
 
