@@ -56,9 +56,9 @@ export function QuickActions({
             icon: Store,
             count: pendingSellers
         },
-
+        
         {
-            title: 'Unpaid orders',
+           title: 'Unpaid orders',
             description: 'Review outstanding payments',
             tab: 'Payments',
             icon: Wallet,

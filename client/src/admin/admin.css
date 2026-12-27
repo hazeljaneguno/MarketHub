@@ -662,3 +662,139 @@
     }
 
 }
+
+/* ========================================
+   ICON-ONLY TABLE ACTIONS
+======================================== */
+
+.mh-row-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+
+/* ACTION BUTTON */
+
+.mh-row-actions .mh-icon-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    padding: 0;
+    margin: 0;
+
+    flex-shrink: 0;
+
+    background: #fff1eb !important;
+    color: #bd3614 !important;
+
+    border: none;
+    border-radius: 9px;
+
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        color .18s ease,
+        transform .18s ease;
+}
+
+
+/* ICON SIZE */
+
+.mh-icon-action svg {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+    stroke-width: 1.8;
+}
+
+
+/* VIEW AND EDIT HOVER */
+
+.mh-row-actions .mh-icon-action:is(
+    .view,
+    .edit
+):hover:not(:disabled) {
+    background: #bd3614 !important;
+    color: #ffffff !important;
+}
+
+
+/* DELETE BUTTON */
+
+.mh-row-actions .mh-icon-action.delete {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+.mh-row-actions .mh-icon-action.delete:hover:not(:disabled) {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+
+/* PRESSED STATE */
+
+.mh-icon-action:active:not(:disabled) {
+    transform: scale(.94);
+}
+
+
+/* DISABLED STATE */
+
+.mh-icon-action:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.mh-icon-action:focus-visible {
+    outline: 2px solid #bd3614;
+    outline-offset: 2px;
+}
+
+
+/* MOBILE TOUCH TARGETS */
+
+@media (max-width: 760px) {
+
+    .mh-row-actions {
+        gap: 5px;
+    }
+
+    .mh-row-actions .mh-icon-action {
+        width: 44px;
+        height: 44px;
+
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mh-icon-action {
+        transition: none;
+    }
+
+}
