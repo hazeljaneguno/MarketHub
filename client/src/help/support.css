@@ -53,3 +53,6 @@
 .mh-support .mh-info-topic > span { flex:1 1 0%; min-width:0; white-space:normal; }
 .mh-support .mh-info-search { max-width:100%; }
 .mh-support .mh-info-language { flex-wrap:wrap; }
+
+.mh-support .mh-info-language { align-self: flex-start; flex-wrap: nowrap; }
+.mh-support .mh-info-language button { flex: 0 0 auto; min-width: 0; }
