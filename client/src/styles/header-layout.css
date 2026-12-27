@@ -1,0 +1,75 @@
+/* Shared header alignment. Keep shell actions on one line. */
+.admin-shell .admin-top,
+.rider-shell .rider-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+}
+.admin-shell .admin-top-title,
+.rider-shell .rider-header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+.admin-shell .admin-top-title strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.admin-shell .admin-top-right,
+.rider-shell .rider-header-actions,
+.mh-market-header .mh-market-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 8px;
+}
+.admin-shell .admin-top-right > button:not(.admin-account-name),
+.mh-market-header .mh-header-refresh,
+.mh-market-header .notice-bell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    flex: none;
+}
+#root > .mh-market-header {
+    justify-content: space-between;
+    background: white;
+    color: #202735;
+}
+.mh-market-header .brand { min-width: 0; }
+.mh-market-header .search { min-width: 0; flex: 1 1 auto; }
+.notice-view .notice-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+}
+.notice-view .notice-heading > div { flex: 1 1 auto; min-width: 0; }
+.notice-view .notice-heading > button { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+@media (max-width: 760px) {
+    .admin-shell .admin-top, .rider-shell .rider-header { padding: 8px 10px; gap: 6px; }
+    .admin-shell .admin-top-right, .rider-shell .rider-header-actions, .mh-market-header .mh-market-actions { gap: 4px; }
+    .admin-shell .admin-top-title strong, .rider-shell .rider-header-title { font-size: 14px; }
+    .admin-shell .admin-menu, .admin-shell .admin-top-right > button:not(.admin-account-name), .rider-shell .rider-header-icon, .mh-market-header .mh-header-refresh, .mh-market-header .notice-bell { width: 34px; min-width: 34px; height: 40px; padding: 0; }
+    .admin-shell .admin-top-right .admin-account-name { display: none; }
+    .mh-account-menu .mh-account-trigger { width: 34px; height: 34px; min-width: 34px; }
+    .mh-account-menu .mh-account-arrow { min-width: 24px; width: 24px; padding: 0!important; }
+    #root > .mh-market-header { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+    .mh-market-header .brand { flex: 1 1 0; font-size: 16px; overflow: hidden; white-space: nowrap; }
+    .mh-market-header .brand svg { flex: none; width: 32px; height: 32px; }
+    .mh-market-header .search { flex: 1 0 100%; order: 5; }
+    .notice-bell-wrap .notice-pop { position: fixed; top: 62px; right: 10px; width: min(390px, calc(100vw - 20px)); }
+}

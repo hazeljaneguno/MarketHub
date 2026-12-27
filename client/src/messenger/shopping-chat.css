@@ -4,9 +4,48 @@ body .mh-messenger .mh-contacts{padding:12px;background:white;min-height:0}
 .mh-chat-filters{display:flex;gap:8px;margin-bottom:10px}.mh-chat-filters button{background:#f3f4f6!important;color:#475569!important;border:0;padding:8px 14px}.mh-chat-filters button[aria-pressed=true]{background:#fff1eb!important;color:#bd3614!important}
 body .mh-messenger .mh-scroll{background:#f3f4f6;padding:14px;overscroll-behavior:contain}
 body .mh-messenger .mh-bubble{background:white;color:#202735;border-radius:10px;box-shadow:0 1px 2px #0000000d}
-body .mh-messenger .own .mh-bubble{background:#dcfce7;color:#173c29}
+body .mh-messenger .own .mh-bubble{background:#e5e7eb;color:#202735}
 body .mh-messenger .mh-chathead{flex:none;padding:10px 14px;background:white}
 .mh-avatar img{width:40px;height:40px;object-fit:cover;border-radius:50%;display:block}
 body .mh-messenger .mh-compose{position:relative;flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:white;margin:0;align-items:center}
 .mh-compose .mh-attachment-tools{order:5;flex:0 0 100%;display:flex;gap:8px;padding:8px 0;justify-content:flex-start}.mh-compose .mh-attachment-tools[hidden]{display:none}.mh-attachment-tools button,.mh-attachment-tools label{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;min-height:48px;font-size:12px}.mh-compose>button{min-width:36px;min-height:36px}.mh-compose>input{border-radius:18px;font-size:16px}.mh-messenger .mh-empty{padding:20px;margin:0 auto;align-self:center}.mh-contact b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:760px){body .mh-messenger{display:block}body .mh-messenger .mh-contacts,body .mh-messenger .mh-thread{height:100%}body .mh-messenger.has-peer .mh-contacts,body .mh-messenger:not(.has-peer) .mh-thread{display:none}body .mh-messenger .mh-back{display:grid}body.mh-chat-active{overflow:hidden}body .mh-messenger.has-peer{position:fixed;inset:var(--chat-top,0px) 0 auto;z-index:3000;width:100%;height:var(--chat-height,100dvh)}body .mh-messenger .mh-compose{padding-bottom:max(8px,env(safe-area-inset-bottom))}body .mh-messenger .mh-scroll{padding:10px}body .mh-messenger .mh-message-line .mh-swipe{max-width:calc(100% - 62px)}}
+
+/* Message rows span the thread; bubbles size to their content. */
+body .mh-messenger .mh-scroll .mh-message {width:100%;min-width:0;max-width:100%;}
+body .mh-messenger .mh-message-line {width:100%;min-width:0;max-width:100%;justify-content:flex-start;}
+body .mh-messenger .own .mh-message-line {justify-content:flex-end;}
+body .mh-messenger .mh-message-line .mh-swipe {width:max-content;flex:0 1 auto;min-width:0;max-width:min(75%,520px);}
+body .mh-messenger .mh-swipe-content {min-width:0;max-width:100%;}
+body .mh-messenger .mh-message .mh-bubble {width:fit-content;min-width:0;max-width:100%;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;text-align:left;line-height:1.5;padding:9px 12px;}
+body .mh-messenger .mh-message > .mh-bubble {max-width:min(75%,520px);}
+body .mh-messenger .mh-bubble .mh-message-text {white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;min-width:0;max-width:100%;}
+body .mh-messenger .mh-replied .mh-quote {min-width:0;max-width:100%;}
+body .mh-messenger .mh-bubble img {max-width:100%;height:auto;object-fit:contain;}
+body .mh-messenger .mh-message-line .mh-forward {flex:0 0 30px;}
+@media(max-width:760px){
+ body .mh-messenger .mh-message-line .mh-swipe {max-width:85%;}
+ body .mh-messenger .mh-message > .mh-bubble {max-width:85%;}
+}
+
+/* Neutral chat surfaces; order status is independent of message ownership. */
+body .mh-messenger .mh-scroll {display:block; align-content:start; background:#f3f4f6;}
+body .mh-messenger .mh-scroll .mh-message {margin:0 0 10px; gap:3px; flex:none; min-height:0; height:auto; justify-content:flex-start;}
+body .mh-messenger .mh-message .mh-bubble {border:0; box-shadow:none; background:#fff; color:#202735;}
+body .mh-messenger .mh-message.own .mh-bubble {background:#e5e7eb; color:#202735; border:0; box-shadow:none;}
+body .mh-messenger .mh-message .mh-bubble-order {background:transparent; padding:0; border:0; box-shadow:none;}
+body .mh-messenger .mh-message.own .mh-bubble-order {background:transparent; padding:0; border:0; box-shadow:none;}
+.mh-bubble-order > .mh-message-text {margin:0 0 6px; padding:8px 12px; background:#fff; border-radius:10px;}
+.own .mh-bubble-order > .mh-message-text {background:#e5e7eb;}
+body .mh-messenger .mh-order-card {border:1px solid #e5e7eb; padding:10px; gap:8px; box-shadow:none;}
+body .mh-messenger .mh-order-card header {background:#f3f4f6!important; color:#475569!important; padding:8px;}
+body .mh-messenger .mh-order-card header strong,body .mh-messenger .mh-order-card header svg {color:#475569!important;}
+body .mh-messenger .mh-order-card button {background:#f3f4f6!important;color:#374151!important;}
+body .mh-messenger .mh-order-card button:hover:not(:disabled) {background:#e5e7eb!important;color:#202735!important;}
+body .mh-messenger .mh-order-state {background:#f1f5f9;color:#475569;}
+body .mh-messenger .mh-order-state[data-status="Confirmed"] {background:#eff6ff;color:#1d4ed8;}
+body .mh-messenger .mh-order-state[data-status="Preparing"] {background:#fffbeb;color:#92400e;}
+body .mh-messenger .mh-order-state[data-status="Ready for pickup"] {background:#ecfeff;color:#0e7490;}
+body .mh-messenger .mh-order-state[data-status="Out for delivery"],body .mh-messenger .mh-order-state[data-status="On the way to your house"] {background:#f5f3ff;color:#6d28d9;}
+body .mh-messenger .mh-order-state[data-status="Delivered"],body .mh-messenger .mh-order-state[data-status="Completed"] {background:#f0fdf4;color:#166534;}
+body .mh-messenger .mh-order-state[data-status="Cancelled"] {background:#fef2f2;color:#b91c1c;}
