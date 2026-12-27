@@ -223,15 +223,6 @@ export function AdminShell({ tab, onTab, user, logout, notices = [], children, o
                     </button>
 
 
-                    <div className="admin-top-title">
-
-                        <strong>{tab==='Messages'?'Chat':tab}</strong>
-
-                        <small>MarketHub Admin Center</small>
-
-                    </div>
-
-
                     <div className="admin-top-right"><button type="button" onClick={onRefresh} aria-label="Refresh data" title="Refresh data"><RefreshCw size={20}/></button>
 
                         <button type="button" className="admin-notification-button" aria-label={`Notifications, ${unread} unread`} onClick={() => navigate('Notifications')}>
