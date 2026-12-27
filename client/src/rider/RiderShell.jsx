@@ -1,0 +1,17 @@
+import React,{useEffect,useState} from 'react';
+import {Bike,House,Truck,MessageCircle,Bell,UserRound,LogOut,Menu,PanelLeftClose,PanelLeftOpen,RefreshCw,X,CircleHelp} from 'lucide-react';
+import AccountMenu from '../account/AccountMenu';
+import './rider-shell.css';
+const links=[['Home','Dashboard',House],['Deliveries','Deliveries',Truck],['Messages','Messages',MessageCircle],['Alerts','Notifications',Bell],['Profile','My profile',UserRound]];
+export default function RiderShell({tab,onTab,user,notices=[],onRefresh,busy,onHelp,onSwitch,logout,children}){
+ const [open,setOpen]=useState(false),[collapsed,setCollapsed]=useState(false);
+ const unread=notices.filter(n=>!n.read).length;
+ const title=links.find(([key])=>key===tab)?.[1]||tab;
+ function navigate(key){onTab(key);setOpen(false)}
+ useEffect(()=>{const close=e=>{if(e.key==='Escape')setOpen(false)};const media=window.matchMedia('(max-width: 760px)');const resize=()=>setOpen(false);window.addEventListener('keydown',close);media.addEventListener('change',resize);return()=>{window.removeEventListener('keydown',close);media.removeEventListener('change',resize)}},[]);
+ return <div className={'rider-center rider-shell'+(collapsed?' rider-collapsed':'')+(open?' rider-drawer-open':'')}>
+  <aside className="rider-sidebar" aria-label="Rider navigation"><div className="rider-brand"><Bike size={26}/><div><strong>MarketHub</strong><small>RIDER CENTER</small></div><button className="rider-drawer-close" type="button" onClick={()=>setOpen(false)} aria-label="Close menu"><X size={20}/></button></div><div className="rider-nav-label">WORKSPACE</div><div className="rider-side-links">{links.map(([key,label,Icon])=><button type="button" key={key} title={label} aria-label={label} aria-current={tab===key?'page':undefined} className={tab===key?'selected':''} onClick={()=>navigate(key)}><Icon size={20}/><span>{label}</span>{key==='Alerts'&&unread>0&&<b>{unread}</b>}</button>)}</div><div className="rider-side-footer"><button type="button" title="Sign out" aria-label="Sign out" onClick={logout}><LogOut size={20}/><span>Sign out</span></button></div></aside>
+  {open&&<button type="button" className="rider-drawer-overlay" aria-label="Close navigation" onClick={()=>setOpen(false)}/>}
+  <div className="rider-workspace"><header className="rider-header"><button type="button" className="rider-header-icon rider-desktop-toggle" aria-label={collapsed?'Expand sidebar':'Collapse sidebar'} onClick={()=>setCollapsed(v=>!v)}>{collapsed?<PanelLeftOpen size={21}/>:<PanelLeftClose size={21}/>}</button><button type="button" className="rider-header-icon rider-mobile-toggle" aria-label="Open menu" aria-expanded={open} onClick={()=>setOpen(true)}><Menu size={22}/></button><strong className="rider-header-title">{title}</strong><div className="rider-header-actions"><button type="button" className="rider-header-icon" title="Refresh" aria-label="Refresh data" disabled={busy} onClick={onRefresh}><RefreshCw size={20}/></button><button type="button" className="rider-header-icon" title="Notifications" aria-label={`Notifications, ${unread} unread`} onClick={()=>navigate('Alerts')}><Bell size={20}/>{unread>0&&<b className="rider-header-dot"/>}</button><AccountMenu user={user} onProfile={()=>navigate('Profile')} onHelp={onHelp} onSwitch={onSwitch} onLogout={logout}/></div></header><main className={'rider-body'+(tab==='Messages'?' rider-message-page':'')}>{children}</main></div>
+ </div>;
+}
