@@ -41,6 +41,8 @@ export default function ModernSelect({
     );
 
 
+    const SelectedIcon = selected?.icon || Icon;
+
     /* CLOSE WHEN CLICKING OUTSIDE */
 
     useEffect(() => {
@@ -187,8 +189,9 @@ export default function ModernSelect({
                 onClick={() => setOpen(previous => !previous)}
             >
 
-                {Icon && (
-                    <Icon
+                {(selected?.icon || Icon) && (
+                    <SelectedIcon
+                        style={{color:selected?.color}}
                         size={18}
                         className="modern-select-icon"
                     />
@@ -241,7 +244,7 @@ export default function ModernSelect({
                             >
 
                                 {OptionIcon && (
-                                    <OptionIcon size={17}/>
+                                    <OptionIcon size={17} style={{color:option.color}}/>
                                 )}
 
                                 <span>
