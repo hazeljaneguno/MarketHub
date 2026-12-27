@@ -1,0 +1,27 @@
+.mh-manage .mh-sample-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+}
+.mh-manage .mh-sample-actions > button { min-height: 44px; white-space: nowrap; }
+.mh-manage .account-picker { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.mh-manage .account-trigger { width: 100%; min-width: 0; min-height: 44px; text-align: left; overflow-wrap: normal; word-break: normal; }
+.mh-manage .account-trigger > span { flex-shrink: 0; }
+.mh-manage .account-menu { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
+.mh-manage .account-menu input { width: 100%; min-width: 0; box-sizing: border-box; }
+.mh-manage .account-option { min-width: 0; text-align: left; word-break: normal; overflow-wrap: anywhere; }
+.mh-manage .mh-row-actions .mh-icon-action.archive { background: #fef3c7 !important; color: #b45309 !important; }
+.mh-manage .mh-row-actions .mh-icon-action:is(.restore,.approve) { background: #dcfce7 !important; color: #15803d !important; }
+.mh-manage .mh-row-actions .mh-icon-action.suspend { background: #fee2e2 !important; color: #b91c1c !important; }
+.mh-manage .mh-row-actions .mh-icon-action { display: inline-grid; place-items: center; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; flex-shrink: 0; }
+@media (max-width: 760px) {
+    .mh-manage .mh-sample-actions { grid-template-columns: minmax(0, 1fr); }
+    .mh-manage .mh-sample-actions > button { width: 100%; min-height: 46px; white-space: normal; }
+    .mh-manage .mh-sample-actions .account-menu { position: static; margin-top: 6px; }
+    .mh-manage .mh-form { grid-template-columns: minmax(0, 1fr); }
+    .mh-manage .mh-row-actions .mh-icon-action { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+}
